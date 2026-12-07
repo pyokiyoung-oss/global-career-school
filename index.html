@@ -168,7 +168,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
   <div class="grid" id="grid"></div>
 </div></main>
 
-<footer class="band"><div class="wrap">강좌, 강사, 가격, 국가별 수요 지표는 화면 구성을 보여주기 위한 예시 데이터입니다. 결제는 모의 결제로 실제 청구되지 않습니다. 쿠폰 예시: WELCOME10<br>궁금한 점은 오른쪽 아래 <b>문의하기</b> 버튼으로 남겨 주세요. 영업일 기준 1일 안에 이메일로 답변드립니다.</div></footer>
+<footer class="band"><div class="wrap">강좌, 강사, 가격, 국가별 수요 지표는 화면 구성을 보여주기 위한 예시 데이터입니다. 결제는 Stripe 테스트 모드로 실제 청구되지 않습니다. 테스트 카드 4242 4242 4242 4242 (유효기간은 미래 날짜, CVC는 아무 3자리). 쿠폰 예시: WELCOME10<br>궁금한 점은 오른쪽 아래 <b>문의하기</b> 버튼으로 남겨 주세요. 영업일 기준 1일 안에 이메일로 답변드립니다.</div></footer>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" aria-label="장바구니" aria-hidden="true">
@@ -317,15 +317,15 @@ function openDetail(id){
 }
 function openCheckout(){
   const t=totals(),m=$('#modal');m.dataset.p='';
-  m.innerHTML=`<div class="mh" style="background:var(--or)"><button class="x" data-close aria-label="닫기">×</button><h2 id="mTitle">주문·결제</h2><span style="font-size:14px">강좌 ${t.items.length}개 · 모의 결제로 실제 청구되지 않아요</span></div>
+  m.innerHTML=`<div class="mh" style="background:var(--or)"><button class="x" data-close aria-label="닫기">×</button><h2 id="mTitle">주문·결제</h2><span style="font-size:14px">강좌 ${t.items.length}개 · Stripe 테스트 결제로 실제 청구되지 않아요</span></div>
   <form class="mb" id="payForm" novalidate>
   <div class="f"><label for="nm">이름</label><input id="nm" autocomplete="name" required></div>
   <div class="f"><label for="em">이메일 (수강 안내 발송용)</label><input id="em" type="email" autocomplete="email" required></div>
   <div class="f"><label for="ph">휴대폰 번호</label><input id="ph" type="tel" inputmode="tel" placeholder="010-0000-0000"></div>
-  <div class="f"><label>결제 수단</label><div class="pay"><label><input type="radio" name="pm" value="신용카드" checked>신용카드</label><label><input type="radio" name="pm" value="계좌이체">계좌이체</label><label><input type="radio" name="pm" value="간편결제">간편결제</label></div></div>
+  <div style="border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.55">결제하기를 누르면 <b>Stripe 결제창</b>으로 이동해 카드 정보를 입력해요.<br>테스트 카드: <b class="num">4242 4242 4242 4242</b> · 유효기간은 미래 아무 날짜 · CVC는 아무 3자리</div>
   <div style="background:var(--soft);border-radius:10px;padding:12px 14px;display:grid;gap:4px">${t.items.map(p=>`<div class="row" style="font-size:14px"><span>${p.t}</span><span class="num" style="white-space:nowrap">${won(price(p))}</span></div>`).join('')}${t.bundle?`<div class="row" style="font-size:14px"><span>묶음 할인</span><span class="num">−${won(t.bundle)}</span></div>`:''}${t.cp?`<div class="row" style="font-size:14px"><span>쿠폰 할인</span><span class="num">−${won(t.cp)}</span></div>`:''}<div class="row tot" style="margin-top:4px"><span>결제 금액</span><span class="num">${won(t.total)}</span></div></div>
   <label class="agree"><input type="checkbox" id="ag">주문 내용과 환불 규정(수강 시작 7일 이내, 진도 10% 미만 시 전액 환불)을 확인했어요.</label>
-  <p class="err" id="err"></p><button class="cta" type="submit">${won(t.total)} 결제하기</button></form>`;
+  <p class="err" id="err"></p><button class="cta" type="submit" id="payBtn">${won(t.total)} 결제하기</button></form>`;
   if(!m.classList.contains('open')){$('#drawer').classList.remove('open');openLayer(m)}else{$('#drawer').classList.remove('open')}
 }
 const INQ_TYPES=['강좌 내용·커리큘럼','국가별 취업 상담','결제·환불','수강 방법·기술 문제','기업·단체 교육','기타'];
@@ -376,17 +376,28 @@ async function sendInquiry(e){
     <button class="cta" data-close>확인</button></div>`;
   }catch(x){b.disabled=false;b.textContent='문의 접수하기';err(x.message==='email'?'이메일 주소를 다시 확인해 주세요.':'접수 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.')}
 }
-function pay(e){
+// 결제: 서버(/api/checkout)가 가격을 다시 계산해 Stripe 결제창을 만들고, 브라우저는 그 결제창으로 이동합니다.
+// 서버가 없는 곳(미리보기 아티팩트 등)에서는 예전처럼 모의 결제로 처리합니다.
+async function pay(e){
   e.preventDefault();
-  const nm=$('#nm').value.trim(),em=$('#em').value.trim();
+  const nm=$('#nm').value.trim(),em=$('#em').value.trim(),ph=$('#ph').value.trim();
   if(!nm)return $('#err').textContent='이름을 입력해 주세요.';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return $('#err').textContent='이메일 형식을 확인해 주세요.';
   if(!$('#ag').checked)return $('#err').textContent='주문 내용 확인에 동의해 주세요.';
-  const t=totals(),pm=document.querySelector('input[name=pm]:checked').value;
+  $('#err').textContent='';const b=$('#payBtn'),label=b.textContent;b.disabled=true;b.textContent='결제창으로 이동 중…';
+  let r=null,j={};
+  try{r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids:cart,coupon:coupon?'WELCOME10':'',name:nm,email:em,phone:ph})});j=await r.json().catch(()=>({}))}catch(x){}
+  if(r&&r.ok&&j.ok&&j.url){location.href=j.url;return}
+  if(!r||r.status===404||r.status===405)return mockDone(nm,em);
+  b.disabled=false;b.textContent=label;
+  $('#err').textContent=j.error==='config'||j.error==='live_key'?'결제 설정이 아직 끝나지 않았어요. 잠시 후 다시 시도해 주세요.':j.error==='email'?'이메일 주소를 다시 확인해 주세요.':'결제창을 여는 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요.';
+}
+function mockDone(nm,em){
+  const t=totals();
   const d=new Date(),no=`GCS-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`;
   $('#modal').innerHTML=`<div class="mh" style="background:var(--skyd)"><button class="x" data-close aria-label="닫기">×</button><h2 id="mTitle">주문이 완료됐어요 (모의)</h2></div>
   <div class="mb done"><p style="margin:0">주문번호</p><div class="code">${no}</div>
-  <p style="margin:0">${esc(nm)}님, ${pm}로 <b class="num">${won(t.total)}</b> 결제가 접수된 것으로 처리했어요.<br>실제 서비스라면 ${esc(em)}로 수강 안내가 발송됩니다.</p>
+  <p style="margin:0">${esc(nm)}님, <b class="num">${won(t.total)}</b> 결제가 접수된 것으로 처리했어요.<br>미리보기 화면이라 모의 결제로 처리했어요. 실제 사이트(shedu.shop)에서는 Stripe 테스트 결제창이 열려요.</p>
   <div style="text-align:left;background:var(--soft);border-radius:10px;padding:12px 14px">${t.items.map(p=>`<div style="font-size:14px">· ${p.t} (${p.w}주)</div>`).join('')}</div>
   <button class="cta" data-close>쇼핑 계속하기</button></div>`;
   cart=[];coupon=0;save();renderGrid();renderCart();
@@ -413,6 +424,7 @@ $('#q').addEventListener('input',e=>{S.q=e.target.value;renderGrid()});
 $('#lvl').addEventListener('change',e=>{S.lv=e.target.value;renderGrid()});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderGrid()});
 renderAll();
+if(new URLSearchParams(location.search).get('checkout')==='cancel'){history.replaceState(null,'',location.pathname);openLayer($('#drawer'));setTimeout(()=>toast('결제를 취소했어요. 장바구니는 그대로예요'),300)}
 }
 </script>
 </body>
