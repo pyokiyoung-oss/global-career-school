@@ -1,21 +1,58 @@
-# 글로벌 커리어 스쿨
+# 잡플레어 뉴스 (가칭)
 
-해외 취업을 준비하는 사람을 위한 온라인 교육 쇼핑몰 상품 페이지입니다. 빌드 과정 없이 `index.html` 하나로 동작합니다.
+직업훈련·고용노동 정책·청년·중장년 취업 정책을 공공기관 원문을 근거로 매일 정리하는 취업 전문 뉴스 사이트입니다. 발행사는 잡플레어입니다.
 
-## 기능
-- 목표 국가 선택 (미국, 일본, 독일, 캐나다, 호주, 싱가포르, 베트남, 영국): 국가별 인기 기술, 언어 요건, 취업 비자 표시
-- 국가 적합도순, 인기순, 평점순, 가격순, 최신순 정렬
-- 카테고리, 난이도 필터와 검색
-- 강좌 상세 (커리큘럼, 강사, 국가별 적합도)
-- 장바구니 (묶음 할인, 예시 쿠폰 `WELCOME10`)
-- Stripe 테스트 결제: `api/checkout.js`가 서버 가격표 `api/_courses.js`로 금액을 다시 계산해 Stripe 결제창을 열고, 결제 후 `success.html`에서 주문 내용을 보여줍니다. Vercel 환경변수 `STRIPE_SECRET_KEY`(테스트 키 `sk_test_…`만 허용)가 필요합니다. 강좌 가격을 바꾸면 `api/_courses.js`도 함께 바꿔야 합니다. 테스트 카드 4242 4242 4242 4242.
-- 고객 문의 폼 (헤더·오른쪽 아래 버튼, 강좌 상세에서 바로 문의). `api/inquiry.js`(Vercel 서버 함수)가 Resend로 운영자에게 문의 메일, 고객에게 접수 안내 메일을 보냅니다. Vercel 환경변수 `RESEND_API_KEY`, `INQUIRY_TO`가 필요합니다.
+이 저장소는 원래 "글로벌 커리어 스쿨" 상품 페이지였습니다. 그 내용은 `backup/global-career-school-2026-12-07` 브랜치에 그대로 남아 있습니다.
 
-## 실행
-브라우저로 `index.html`을 열면 됩니다.
+## 구조
+| 경로 | 내용 |
+|---|---|
+| `content/articles/*.json` | 기사 한 건당 파일 하나. 편집부가 직접 고치거나 추가하는 곳 |
+| `data/stats.json` | 메인 고용 지표 띠 |
+| `data/deadlines.json` | "다가오는 마감" 목록 (지난 일정은 자동으로 빠짐) |
+| `data/sources/` | 자동 수집한 보도자료 원문 (검수할 때 비교용) |
+| `site/config.mjs` | 사이트 이름, 주소, 섹션, 베타 안내 문구 |
+| `site/style.css` | 디자인 (보고용 시안 v0.1 그대로) |
+| `scripts/build.mjs` | 정적 사이트 생성 → `public/` (Vercel이 배포 때 실행) |
+| `scripts/collect.mjs` | 고용노동부 보도자료 수집 → 기사 초안 |
+| `.github/workflows/daily-news.yml` | 매일 06시·18시(KST) 자동 수집 |
 
-## 참고
-강좌, 강사, 가격, 국가별 수요 지표는 예시 데이터이며, 결제는 Stripe 테스트 모드라 실제로 청구되지 않습니다.
+만들어지는 주소: `/`, `/section/<섹션>/`, `/article/<기사>/`, `/about/`, `/rss.xml`, `/sitemap.xml`. 기사마다 NewsArticle 구조화 데이터와 canonical 주소가 들어갑니다.
 
-## 메모
-ai 교육진행중 첫 작업을 올리는 시연을 하고 있음
+## 매일 자동 업데이트 흐름
+1. GitHub Actions가 하루 두 번 고용노동부 보도자료 게시판(공개 페이지)을 읽습니다. 컴퓨터를 켜 둘 필요가 없습니다.
+2. 취업·고용 관련 자료만 골라 섹션을 붙이고 기사 초안을 만듭니다.
+   - 저장소 Secret `ANTHROPIC_API_KEY`가 있으면 Claude가 제목·리드·핵심 정리·해설을 씁니다.
+   - 없으면 원문을 발췌·정리한 초안을 만듭니다.
+3. 초안 속 숫자가 원문에 있는지 자동 대조합니다. 맞지 않으면 `"hold": true`가 붙어 게재되지 않습니다.
+4. 초안은 `bot/news-날짜` 브랜치와 PR로 올라오고, Vercel이 미리보기 주소를 만듭니다. 편집자가 확인하고 PR을 병합하면 사이트에 게재됩니다.
+   - 저장소 변수 `AUTO_PUBLISH`를 `true`로 두면 PR 없이 바로 게재합니다.
+
+민간 채용 사이트는 수집하지 않습니다. 공공 원문만 씁니다.
+
+## 기사 파일 형식
+```json
+{
+  "id": "moel-20353", "sec": "support", "k": "참여기업 모집",
+  "t": "제목", "l": "리드", "d": "2026-12-03 12:00",
+  "f": [["항목", "내용"]], "b": ["본문 단락"], "tip": "잡플레어의 해설",
+  "src": ["원문 이름", "https://원문 주소"],
+  "up": "2026-12-08 10:00", "upNote": "정정 내용",
+  "auto": true, "ai": true, "hold": false, "pin": false, "sample": false, "pr": false
+}
+```
+`sec`: policy, training, youth, midlife, support, jobs, data, analysis, news. `pin: true`인 기사가 메인 머리기사가 됩니다. `sample: true`는 [예시] 표시, `pr: true`는 발행사 소식 표시입니다.
+
+## 로컬에서 보기
+```
+npm install
+npm run build      # public/ 생성
+npx serve public   # 또는 아무 정적 서버
+npm test           # 수집기 테스트
+node scripts/collect.mjs --dry-run   # 접속·분류만 점검
+```
+
+## 다음 단계(키가 필요한 소스)
+- 공공데이터포털 공공기관 채용정보 → 채용 속보 섹션 (공공데이터포털 인증키)
+- 기업마당 지원사업 공고 → 취업지원사업 섹션 (기업마당 API 키)
+- KOSIS 고용동향 → 고용 지표 띠 자동 갱신 (KOSIS 인증키)
