@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, SECTIONS, HOME_BLOCKS } from '../site/config.mjs';
+import { findLocalImage } from './lib/images.mjs';
+import { renderCharts } from './lib/chart.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public');
@@ -14,6 +16,11 @@ function loadArticles(dir = path.join(ROOT, 'content/articles')) {
   const all = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => {
     const a = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     if (!a.id) a.id = f.replace(/\.json$/, '');
+    // images/기사ID.jpg 또는 images/기사ID-ai.jpg 를 올리면 자동 연결
+    if (!a.img) {
+      const loc = findLocalImage(path.join(ROOT, 'images'), a.id);
+      if (loc) a.img = { src: '/images/' + path.basename(loc.file), ai: loc.ai, credit: loc.ai ? '' : `${SITE.name}` };
+    }
     return a;
   });
   // 숫자 대조에 걸린 기사(hold)는 게재하지 않음
@@ -49,7 +56,8 @@ function dueList() {
 }
 
 const spark = '<svg class="sp" viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff6a4a"><circle cx="70" cy="30" r="5"/><circle cx="52" cy="18" r="2.6"/><circle cx="84" cy="50" r="3"/><circle cx="88" cy="16" r="2"/><circle cx="60" cy="46" r="1.8"/></g><g stroke="#ff6a4a" stroke-width="2" stroke-linecap="round"><path d="M70 14v6M70 40v6M54 30h6M80 30h6"/></g></svg>';
-const thumb = (a, sm) => `<div class="thumb${sm ? ' sm' : ''}">${spark}<span class="k">[${esc(a.k)}]</span><span class="t">${esc(a.t)}</span><span class="b"><span>${SITE.name}</span><span>${esc(sec(a.sec).desk)} · ${day(a.d)}</span></span></div>`;
+const photo = (a, sm) => `<div class="thumb ph${sm ? ' sm' : ''}"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.t)}" loading="lazy" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}</div>`;
+const thumb = (a, sm) => a.img ? photo(a, sm) : `<div class="thumb${sm ? ' sm' : ''}">${spark}<span class="k">[${esc(a.k)}]</span><span class="t">${esc(a.t)}</span><span class="b"><span>${SITE.name}</span><span>${esc(sec(a.sec).desk)} · ${day(a.d)}</span></span></div>`;
 const mt = a => `<span class="meta">${esc(sec(a.sec).desk)} · <span class="d">${day(a.d)}</span> · <span class="d">${minutes(a)}분 분량</span></span>`;
 const ttl = a => `<span class="tag">[${esc(a.k)}]</span> ${esc(a.t)}${a.sample ? ' <span class="closed">예시</span>' : ''}${a.closed ? '<span class="closed">마감</span>' : ''}`;
 const li = a => `<li><a href="${artUrl(a)}"><span class="hl">${ttl(a)}</span></a>${mt(a)}</li>`;
@@ -116,7 +124,7 @@ function blk(id) {
 }
 
 function heroThumb(h) {
-  if (!h.hero) return thumb(h);
+  if (!h.hero || h.img) return thumb(h);
   return `<div class="thumb">${spark}<span class="k">[${esc(h.hero.k || h.k)}]</span><span><span class="hv">${esc(h.hero.big).replace('→', '<i>→</i>')}</span><span class="hs">${esc(h.hero.sub || '')}</span></span><span class="b"><span>${SITE.name}</span><span>${esc(sec(h.sec).desk)} · ${day(h.d)}</span></span></div>`;
 }
 
@@ -149,6 +157,7 @@ function newsLd(a) {
     datePublished: iso(a.d), dateModified: iso(a.up || a.d),
     author: { '@type': 'Organization', name: `${SITE.name} ${s.desk}` },
     publisher: { '@type': 'NewsMediaOrganization', name: SITE.name, url: SITE.url + '/' },
+    image: a.img ? [SITE.url + a.img.src] : undefined,
     articleSection: s.name, mainEntityOfPage: SITE.url + artUrl(a), isBasedOn: srcList(a).map(x => x[1]).find(u => u?.startsWith('http')),
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -157,6 +166,12 @@ function newsLd(a) {
       { '@type': 'ListItem', position: 3, name: a.t },
     ],
   }];
+}
+
+function figure(a) {
+  if (!a.img) return '';
+  const cap = [a.img.caption, a.img.ai ? 'AI 생성 이미지 · 실제 장면이 아닌 기사 내용을 표현한 그림입니다' : a.img.credit ? `사진: ${a.img.credit}` : ''].filter(Boolean).map(esc).join(' · ');
+  return `<figure class="fig"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.img.caption || a.t)}" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 }
 
 const slot = () => `<div class="slot"><div><small>잡플레어 서비스 안내</small><b>내 상황에 맞는 지원사업, 1:1로 찾아 드립니다</b></div><a class="btn" href="${secUrl('news')}">알아보기</a></div>`;
@@ -175,7 +190,9 @@ function art(a) {
   const body = `<div class="art"><article><div class="crumb"><a href="/">홈</a> › <a href="${secUrl(s.id)}">${esc(s.name)}</a></div>
  <header>${a.pr ? '<div class="pr">발행사 소식 · 이 글은 보도 기사가 아닌 잡플레어의 공지입니다.</div>' : ''}${a.sample ? '<div class="pr">화면 구성을 보여 주는 예시 기사입니다. 실제 공고·수치가 아닌 부분이 있습니다.</div>' : ''}<span class="tag">[${esc(a.k)}]</span>${a.closed ? '<span class="closed">마감</span>' : ''}<h1>${esc(a.t)}</h1><p class="l">${esc(a.l)}</p>
  <div class="byl"><span><b>${SITE.name} ${esc(s.desk)}</b></span><span>입력 <span class="d">${esc(a.d)}</span></span>${a.up ? `<span>수정 <span class="d">${esc(a.up)}</span></span>` : ''}<span>${minutes(a)}분 분량</span></div></header>
+ ${figure(a)}
  <div class="body">${a.f?.length ? `<table class="facts">${a.f.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` : ''}
+ ${renderCharts(a)}
  ${(a.b || []).map((p, i) => `<p>${esc(p)}</p>${i === 0 && a.b.length > 1 && !a.pr ? slot() : ''}`).join('')}
  ${a.tip ? `<h3>잡플레어의 해설</h3><p>${esc(a.tip)}</p>` : ''}
  <div class="src"><b>원문</b> ${srcs.map(x => x[1]?.startsWith('http') ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>` : x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])).join('<br>')}</div>
@@ -185,7 +202,8 @@ function art(a) {
  <section class="rel"><h2>관련 기사</h2><div class="relg">${rel.map(r => `<a href="${artUrl(r)}"><span class="hl">${ttl(r)}</span>${mt(r)}</a>`).join('')}</div></section>
  </article>
  <aside class="rail"><div class="side"><h2>최신 기사</h2><ul class="list">${A.filter(x => x !== a && !x.pr && !x.sample).slice(0, 5).map(li).join('')}</ul></div>${dueBox(3)}</aside></div>`;
-  const og = { type: 'article', extra: `<meta property="article:published_time" content="${iso(a.d)}">\n<meta property="article:modified_time" content="${iso(a.up || a.d)}">\n<meta property="article:section" content="${esc(s.name)}">\n` };
+  const ogImg = a.img ? `<meta property="og:image" content="${esc(SITE.url + a.img.src)}">\n` : '';
+  const og = { type: 'article', extra: ogImg + `<meta property="article:published_time" content="${iso(a.d)}">\n<meta property="article:modified_time" content="${iso(a.up || a.d)}">\n<meta property="article:section" content="${esc(s.name)}">\n` };
   return layout({ title: a.t, desc: a.l, canonical: artUrl(a), cur: s.id, body, ld: newsLd(a), og });
 }
 
@@ -231,5 +249,6 @@ write('rss.xml', rss());
 write('sitemap.xml', sitemap());
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 fs.copyFileSync(path.join(ROOT, 'site/style.css'), path.join(OUT, 'style.css'));
+if (fs.existsSync(path.join(ROOT, 'images'))) fs.cpSync(path.join(ROOT, 'images'), path.join(OUT, 'images'), { recursive: true });
 write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 4c2 9 11 12 11 23a11 11 0 0 1-22 0c0-6 4-9 5-14 2 4 4 5 6 6-1-6-2-10 0-15z" fill="#d9381e"/></svg>`);
 console.log(`built ${A.length} articles, ${SECTIONS.length} sections → public/`);

@@ -134,3 +134,28 @@ footer a:hover{color:var(--ink)}
 .upd{font-size:13px;color:var(--sub);border-top:1px solid var(--rule);padding-top:10px;margin-top:10px}
 .empty{color:var(--sub);padding:20px 0}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:8px;z-index:10}
+/* 기사 사진 */
+.thumb.ph{padding:0;background:var(--soft)}
+.thumb.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aitag{position:absolute;left:8px;bottom:8px;background:rgba(21,19,15,.78);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;letter-spacing:0}
+.fig{margin:22px 0 6px;position:relative}
+.fig img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;background:var(--soft)}
+.fig .aitag{top:10px;bottom:auto;left:10px}
+.fig figcaption{font-size:13px;color:var(--sub);padding:8px 0;border-bottom:1px solid var(--rule)}
+/* 기사 그래프 */
+.chart{margin:26px 0;border-top:2px solid var(--ink);padding-top:10px}
+.chart figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.chart figcaption b{font:700 17px "Noto Serif KR",serif}
+.chart figcaption span,.cfoot{font-size:12px;color:var(--sub)}
+.chart svg{display:block;width:100%;height:auto;font:14px "Noto Sans KR",sans-serif;overflow:visible}
+.chart .cl{fill:var(--ink)}
+.chart .cv{fill:var(--sub);font-variant-numeric:tabular-nums}
+.chart .cvh{fill:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.chart .bn{fill:light-dark(#b9b3a9,#5b564f)}
+.chart .bh{fill:var(--fl)}
+.chart .ax{stroke:var(--rule);stroke-width:1}
+.chart .row:hover .bn,.chart .row:hover .bh{opacity:.8}
+.cfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.ctab summary{cursor:pointer;font-size:13px;color:var(--sub);padding:6px 0;min-height:32px}
+.ctab table{border-collapse:collapse;font-size:14px;margin-bottom:6px}
+.ctab td,.ctab th{padding:4px 16px 4px 0;border-bottom:1px solid var(--rule);text-align:left}

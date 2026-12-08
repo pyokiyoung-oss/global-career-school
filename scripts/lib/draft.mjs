@@ -60,7 +60,7 @@ export function excerptDraft(item, sec) {
 const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['relevant', 'sec', 'k', 't', 'l', 'f', 'b', 'tip'],
+  required: ['relevant', 'sec', 'k', 't', 'l', 'f', 'b', 'tip', 'charts'],
   properties: {
     relevant: { type: 'boolean', description: '직업훈련·고용정책·청년/중장년 취업·취업지원사업·채용·고용지표와 직접 관련 있으면 true. 산업안전, 노사관계 행사, 기관 수상·봉사 소식 등은 false' },
     sec: { type: 'string', enum: SECTIONS.filter(s => !['analysis', 'news'].includes(s.id)).map(s => s.id) },
@@ -70,6 +70,13 @@ const SCHEMA = {
     f: { type: 'array', description: '핵심 정리 표. 3~5행. 일정·대상·규모·신청 방법 위주', items: { type: 'object', additionalProperties: false, required: ['label', 'value'], properties: { label: { type: 'string' }, value: { type: 'string' } } } },
     b: { type: 'array', description: '본문 단락 2~4개. 기사체(~다). 원문 문장을 그대로 베끼지 말고 요약해 다시 쓰기', items: { type: 'string' } },
     tip: { type: 'string', description: '독자가 무엇을 확인·준비하면 좋은지 1~2문장 해설. 원문에 없는 사실이나 숫자는 쓰지 않음' },
+    charts: {
+      type: 'array', description: '원문에 같은 단위로 비교할 수 있는 숫자가 2~6개 있을 때만 막대그래프 0~2개. 예: 연도별 예산, 전후 비교, 유형별 인원. 없으면 빈 배열. 값은 원문 숫자 그대로(계산·환산 금지)',
+      items: { type: 'object', additionalProperties: false, required: ['title', 'unit', 'items'], properties: {
+        title: { type: 'string' }, unit: { type: 'string', description: '예: 억 원, 명, %, 점' },
+        items: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['label', 'value', 'text', 'hi'], properties: {
+          label: { type: 'string' }, value: { type: 'number' }, text: { type: 'string', description: '막대 끝에 쓸 표기. 예: 4,895억 원' }, hi: { type: 'boolean', description: '기사 핵심인 막대 하나만 true' } } } } } },
+    },
   },
 };
 
@@ -100,5 +107,6 @@ export async function aiDraft(item, { model = process.env.CLAUDE_MODEL || 'claud
   const text = res.content.filter(b => b.type === 'text').map(b => b.text).join('');
   const j = JSON.parse(text);
   if (!j.relevant) return null;
-  return { sec: j.sec, k: j.k, t: j.t, l: j.l, f: j.f.map(r => [r.label, r.value]), b: j.b, tip: j.tip, ai: true };
+  const charts = (j.charts || []).filter(c => c.items?.length >= 2).map(c => ({ ...c, source: `고용노동부 보도자료(${item.date.replace(/-/g, '.')})` }));
+  return { sec: j.sec, k: j.k, t: j.t, l: j.l, f: j.f.map(r => [r.label, r.value]), b: j.b, tip: j.tip, ...(charts.length ? { charts } : {}), ai: true };
 }

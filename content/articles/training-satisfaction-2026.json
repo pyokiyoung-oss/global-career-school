@@ -35,5 +35,30 @@
   "src": [
     "고용노동부 보도자료 「카페 점장에서 로봇 개발자로, 국민내일배움카드로 여는 인생 2막」 (2026.11.9)",
     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20219"
+  ],
+  "charts": [
+    {
+      "title": "훈련 방식별 만족도",
+      "unit": "점(10점 만점)",
+      "source": "고용노동부 보도자료(2026.11.9)",
+      "items": [
+        {
+          "label": "집체훈련",
+          "value": 9.3,
+          "text": "9.30점"
+        },
+        {
+          "label": "혼합훈련",
+          "value": 9.01,
+          "text": "9.01점"
+        },
+        {
+          "label": "원격훈련",
+          "value": 8.63,
+          "text": "8.63점",
+          "hi": true
+        }
+      ]
+    }
   ]
 }
