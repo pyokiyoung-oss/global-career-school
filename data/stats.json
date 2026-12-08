@@ -1,0 +1,12 @@
+{
+  "period": "2026년 10월",
+  "source": "국가데이터처 「2026년 10월 고용동향」 (2026.11.11)",
+  "link": "/article/employment-2026-10/",
+  "linkLabel": "고용동향 기사 보기",
+  "items": [
+    { "label": "취업자", "value": "2,917.9만", "change": "+13.9만", "good": true, "note": "10월, 전년 동월 대비" },
+    { "label": "고용률 15~64세", "value": "70.4%", "change": "+0.3%p", "good": true, "note": "10월 기준 역대 최고" },
+    { "label": "실업률", "value": "2.0%", "change": "-0.2%p", "good": true, "note": "전년 동월 대비" },
+    { "label": "청년 고용률", "value": "42.9%", "change": "-1.7%p", "good": false, "note": "30개월 연속 하락" }
+  ]
+}

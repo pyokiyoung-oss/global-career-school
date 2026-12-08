@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { parseList, parseView } from '../scripts/lib/moel.mjs';
+import { classify, excerptDraft, splitRelease } from '../scripts/lib/draft.mjs';
+import { verifyNumbers, numbers } from '../scripts/lib/verify.mjs';
+
+const fx = n => fs.readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
+
+test('보도자료 목록을 읽는다', () => {
+  const L = parseList(fx('moel-list-1.html'));
+  assert.equal(L.length, 2);
+  assert.deepEqual(L[1], { seq: '20349', title: '2027년 대학일자리플러스센터 신규·전환 대학 모집', date: '2026-12-03' });
+});
+
+test('보도자료 본문을 읽고 문의처를 떼어 낸다', () => {
+  const v = parseView(fx('moel-view-20349.html'));
+  assert.equal(v.date, '2026-12-03');
+  assert.match(v.body, /12월 24일\(목\)까지/);
+  assert.doesNotMatch(v.body, /iframe/);
+  const { subs, paras } = splitRelease(v.body);
+  assert.deepEqual(subs, ['재학생부터 졸업생·지역 청년까지 원스톱 지원']);
+  assert.ok(paras.every(p => !/문\s*의/.test(p)));
+});
+
+test('취업 관련 자료만 섹션을 붙인다', () => {
+  assert.equal(classify('2027년 대학일자리플러스센터 신규·전환 대학 모집'), 'youth');
+  assert.equal(classify('(참고) 정부, 정년연장 특위 법안 발의 결정 존중'), 'midlife');
+  assert.equal(classify('청년과 함께 클 기업을 찾습니다! 2027년 K-뉴딜 아카데미 참여기업 모집'), 'training');
+  assert.equal(classify('노사발전재단, 택배노동자의 따뜻하고 안전한 겨울나기 지원'), null);
+  assert.equal(classify('국민 아이디어로 더 안전한 건설현장 만든다'), null);
+  assert.equal(classify('「노동감독관 직무집행법」 시행으로, 노동이 존중받고 안전한 일터를 만들어 나가겠습니다.'), null);
+  assert.equal(classify('국민취업지원제도, 멈췄던 내일이 다시 출근합니다'), 'support');
+});
+
+test('숫자 대조: 원문에 없는 숫자를 잡는다', () => {
+  const src = parseView(fx('moel-view-20349.html')).body;
+  const good = { d: '2026-12-03 12:00', t: '신규·전환 100개교 내외 모집', l: '12월 24일까지 접수', f: [['접수', '2026.12.3 ~ 12.24(목)'], ['설명회', '12.10(목) 14시']], b: ['신규 20개교 내외, 유형전환 80개교 내외'] };
+  assert.deepEqual(verifyNumbers(good, src), { ok: true, missing: [] });
+  const bad = { ...good, t: '신규·전환 120개교 모집', b: ['신규 25개교'] };
+  assert.deepEqual(verifyNumbers(bad, src).missing.sort(), ['120', '25']);
+  assert.ok(numbers('1조 4,639억 원, 10.5만 명').has('4639'));
+  assert.ok(!verifyNumbers({ d: '2026-12-03 12:00', t: '지원 인원 10.3만 명', l: '', b: [] }, '10만 명, 3개 사업').ok, '단위가 붙은 소수는 월.일로 보지 않는다');
+});
+
+test('발췌 초안은 원문 숫자만 쓴다', () => {
+  const v = parseView(fx('moel-view-20349.html'));
+  const d = excerptDraft({ title: v.title, body: v.body }, 'youth');
+  assert.equal(d.ai, false);
+  assert.ok(verifyNumbers({ ...d, d: '2026-12-03 00:00' }, v.title + v.body).ok);
+});

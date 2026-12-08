@@ -1,0 +1,22 @@
+# PR마다 사이트 빌드, 테스트, 고용노동부 접속 점검을 실행합니다.
+name: 점검
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - name: 고용노동부 보도자료 접속 점검(저장하지 않음)
+        run: node scripts/collect.mjs --dry-run
