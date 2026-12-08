@@ -19,8 +19,8 @@ const MAX_NEW = Number(process.env.MAX_NEW || 6);
 const LOOKBACK = Number(process.env.LOOKBACK_DAYS || 7);
 const IMAGES_ONLY = args.includes('--images-only');
 const MAX_AI_IMAGES = Number(process.env.MAX_AI_IMAGES || 3);
-// AI 이미지를 만들 섹션(고용 지표·발행사 소식은 제외)
-const AI_IMAGE_SECTIONS = (process.env.AI_IMAGE_SECTIONS || 'policy,training,youth,midlife,support,trends,analysis').split(',');
+// AI 이미지를 만들 섹션(발행사 소식은 제외)
+const AI_IMAGE_SECTIONS = (process.env.AI_IMAGE_SECTIONS || 'policy,training,youth,midlife,support,labor,analysis').split(',');
 let aiMade = 0;
 const UA = 'Mozilla/5.0 (compatible; JobFlareNewsBot/0.1; +https://shedu.shop/about/)';
 
@@ -116,7 +116,7 @@ async function attachImage(article, raw) {
       if (file) { aiMade++; article.img = { src: '/images/' + path.basename(file), ai: true, alt: article.t }; report.photos.push({ id: article.id, title: article.t, how: 'AI 생성 이미지' }); return; }
     } catch (e) { report.errors.push(`${article.t}: AI 이미지 실패 (${e.message})`); }
   }
-  if (!article.pr && article.sec !== 'data') report.noImage.push({ id: article.id, title: article.t, prompt: imagePrompt(article) });
+  if (!article.pr) report.noImage.push({ id: article.id, title: article.t, prompt: imagePrompt(article) });
 }
 
 // 이미 있는 기사에 사진 채우기 (node scripts/collect.mjs --images-only)
