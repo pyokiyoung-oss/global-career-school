@@ -169,3 +169,19 @@ test('전년 동월 대비 연속 하락 개월 수를 센다', () => {
   s['202501'] = 60; // 2025.01은 전년보다 높음 → 2025.02부터 끊김
   assert.deepEqual(streak(s, '202612'), { dir: -1, n: 23, capped: false });
 });
+
+import { parseKoreaApi, koreaApiUrl } from '../scripts/lib/sources.mjs';
+
+test('정책브리핑 정책뉴스 API 응답을 읽는다', () => {
+  const L = parseKoreaApi(fx('src-korea.xml'));
+  assert.equal(L.length, 4);
+  assert.deepEqual({ ...L[0], body: undefined }, { title: '2027년 청년 일경험 지원사업 참여기관 모집', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156700001', date: '2026-12-07', body: undefined, brief: true, minister: '기획재정부', kogl: '1' });
+  assert.match(L[0].body, /^- 청년 2만 명에게 일경험 기회 제공 -\n기획재정부는/);
+  assert.equal(L[2].brief, false);
+  assert.equal(L[2].body, '정책브리핑 기사 본문');
+  assert.throws(() => parseKoreaApi('<OpenAPI_ServiceResponse><cmmMsgHeader><returnAuthMsg>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</returnAuthMsg><returnReasonCode>30</returnReasonCode></cmmMsgHeader></OpenAPI_ServiceResponse>'), /30 SERVICE_KEY/);
+  const u = new URL(koreaApiUrl('https://apis.data.go.kr/x', 'ab%2Bc%3D%3D', new Date('2026-12-08T03:00:00Z')));
+  assert.equal(u.searchParams.get('serviceKey'), 'ab+c==');
+  assert.equal(u.searchParams.get('startDate'), '20261206');
+  assert.equal(u.searchParams.get('endDate'), '20261208');
+});
