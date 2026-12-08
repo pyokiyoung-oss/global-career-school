@@ -38,18 +38,21 @@ export function splitRelease(body) {
 }
 
 const tidy = p => p.replace(/\((?:장관|차관|원장|이사장|청장|사무총장)[^)]*\)/g, '').replace(/\s{2,}/g, ' ');
-const sentences = p => p.match(/[^.!?]+(?:다\.|[.!?])(?=\s|$)/g)?.map(s => s.trim()) || [p];
+// 문장은 '다.'로 끝나는 곳에서만 나눔("+4.5", "12.10." 같은 숫자 속 점에서 끊기지 않게)
+const sentences = p => p.split(/(?<=다\.)\s+/).map(s => s.trim()).filter(Boolean);
+const isSentence = p => /다\.[”"’)]*$/.test(p);
 
 export function excerptDraft(item, sec) {
   const { subs, paras } = splitRelease(item.body);
   const title = item.title.replace(/^\(참고\)\s*/, '').replace(/\s+/g, ' ').trim();
-  const lead = paras.length ? tidy(sentences(paras[0]).slice(0, 2).join(' ')) : title;
+  const body = paras.filter(isSentence);
+  const lead = body.length ? tidy(sentences(body[0]).slice(0, 2).join(' ')) : title;
   return {
     sec, k: KICKER[sec] || '정책 브리핑',
     t: title,
     l: lead,
     f: subs.length ? subs.slice(0, 4).map((s, i) => [`요점 ${i + 1}`, s]) : undefined,
-    b: paras.slice(1, 5).map(tidy),
+    b: body.slice(1, 5).map(tidy),
     ai: false,
   };
 }
