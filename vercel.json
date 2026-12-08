@@ -2,5 +2,27 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "trailingSlash": true,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/section/trends",
+      "destination": "/section/labor/",
+      "permanent": true
+    },
+    {
+      "source": "/section/trends/",
+      "destination": "/section/labor/",
+      "permanent": true
+    },
+    {
+      "source": "/section/data",
+      "destination": "/section/labor/",
+      "permanent": true
+    },
+    {
+      "source": "/section/data/",
+      "destination": "/section/labor/",
+      "permanent": true
+    }
+  ]
 }
