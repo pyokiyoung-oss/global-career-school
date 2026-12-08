@@ -27,6 +27,13 @@ function loadArticles(dir = path.join(ROOT, 'content/articles')) {
   return all.filter(a => !a.hold).sort((x, y) => y.d.localeCompare(x.d));
 }
 const A = loadArticles();
+// 숏폼 브리핑: content/shorts/*.json (최신 편이 맨 앞). 영상 파일은 media/shorts/, 유튜브에 올린 뒤 "youtube" 칸에 영상 ID를 넣으면 유튜브 플레이어로 바뀜
+function loadShorts(dir = path.join(ROOT, 'content/shorts')) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
+    .filter(v => !v.hold).sort((x, y) => y.d.localeCompare(x.d));
+}
+const V = loadShorts();
 const STATS = readJson('data/stats.json');
 const DUE = readJson('data/deadlines.json');
 
@@ -40,6 +47,8 @@ const iso = d => d.replace(' ', 'T') + ':00+09:00';
 const srcList = a => Array.isArray(a.src?.[0]) ? a.src : [a.src];
 const artUrl = a => `/article/${a.id}/`;
 const secUrl = id => `/section/${id}/`;
+const shortUrl = v => `/shorts/${v.id}/`;
+const dur = n => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 const kstNow = () => new Date(Date.now() + 9 * 3600e3);
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 const todayLabel = () => { const d = kstNow(); return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${WEEK[d.getUTCDay()]}요일`; };
@@ -101,14 +110,14 @@ ${SITE.betaNotice ? `<div class="proto"><div class="wrap"><b>베타</b><span>${e
     <p>${esc(SITE.tagline)}</p>
   </div>
 </div>
-<nav class="nav" aria-label="섹션"><div class="wrap"><a href="/"${cur === 'home' ? ' class="on"' : ''}>홈</a>${SECTIONS.map(s => `<a href="${secUrl(s.id)}"${cur === s.id ? ' class="on"' : ''}>${esc(s.name)}</a>`).join('')}</div></nav>
+<nav class="nav" aria-label="섹션"><div class="wrap"><a href="/"${cur === 'home' ? ' class="on"' : ''}>홈</a>${SECTIONS.map(s => `<a href="${secUrl(s.id)}"${cur === s.id ? ' class="on"' : ''}>${esc(s.name)}</a>`).join('')}<a href="/shorts/"${cur === 'shorts' ? ' class="on"' : ''}>숏폼</a></div></nav>
 <main class="wrap" id="view">
 ${body}
 </main>
 <footer><div class="wrap g">
   <div><b>${esc(SITE.name)} (가칭)</b>발행·편집: ${esc(SITE.publisher)} · 인터넷신문 등록번호: 등록 예정<br>자동 수집 기사는 공공기관 보도자료·공고 원문을 근거로 작성하고 편집부 검수 후 게재합니다.<br>ⓒ ${esc(SITE.publisher)}. 기사에 인용한 공공저작물의 권리는 각 기관에 있습니다.</div>
   <div><b>섹션</b>${SECTIONS.map(s => `<a href="${secUrl(s.id)}">${esc(s.name)}</a>`).join('')}</div>
-  <div><b>안내</b><a href="/about/">소개·편집원칙</a><a href="/about/#ai">AI 활용 원칙</a><a href="/about/#correction">정정 원칙</a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">사이트맵</a></div>
+  <div><b>안내</b><a href="/shorts/">숏폼 브리핑</a><a href="/about/">소개·편집원칙</a><a href="/about/#ai">AI 활용 원칙</a><a href="/about/#correction">정정 원칙</a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">사이트맵</a></div>
 </div></footer>
 </body>
 </html>
@@ -127,6 +136,43 @@ function heroThumb(h) {
   return `<div class="thumb">${spark}<span class="k">[${esc(h.hero.k || h.k)}]</span><span><span class="hv">${esc(h.hero.big).replace('→', '<i>→</i>')}</span><span class="hs">${esc(h.hero.sub || '')}</span></span><span class="b"><span>${SITE.name}</span><span>${esc(sec(h.sec).desk)} · ${day(h.d)}</span></span></div>`;
 }
 
+// ---------- 숏폼 브리핑 ----------
+function player(v) {
+  if (v.youtube) return `<div class="vplay"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?rel=0" title="${esc(v.t)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  return `<div class="vplay"><video controls playsinline preload="metadata" poster="${esc(v.poster)}"><source src="${esc(v.video)}" type="video/mp4">브라우저가 영상 재생을 지원하지 않습니다.</video></div>`;
+}
+const vmeta = v => `<span class="meta">숏폼 브리핑 제${v.no}호 · <span class="d">${day(v.d)}</span> · ${dur(v.dur)}</span>`;
+const sponsorLine = v => v.sponsor ? `<p class="vsp">이 영상은 ${esc(v.sponsor)}이 후원합니다.</p>` : '';
+function shortsBlock() {
+  if (!V.length) return '';
+  const [v, ...past] = V;
+  return `<section class="vblk"><h2>숏폼 브리핑<a href="/shorts/">지난 편 보기 ›</a></h2><div class="vlatest">${player(v)}<div><span class="tag">[${esc(v.k)}]</span><a href="${shortUrl(v)}"><h3 class="hl">${esc(v.t)}</h3></a><p>${esc(v.l)}</p>${vmeta(v)}${sponsorLine(v)}${past.length ? `<ul class="list">${past.slice(0, 3).map(p => `<li><a href="${shortUrl(p)}"><span class="hl">제${p.no}호 ${esc(p.t)}</span></a><span class="meta d">${day(p.d)}</span></li>`).join('')}</ul>` : ''}<p class="meta">매주 화·금 1분 안에 고용 동향과 정책을 정리합니다.</p></div></div></section>`;
+}
+const vcard = v => `<li><a href="${shortUrl(v)}"><div class="vthumb"><img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async"><span class="vdur">${dur(v.dur)}</span></div><span class="tag">[${esc(v.k)}]</span> <span class="hl">${esc(v.t)}</span></a>${vmeta(v)}</li>`;
+function videoLd(v) {
+  return { '@context': 'https://schema.org', '@type': 'VideoObject', name: v.t, description: v.l, thumbnailUrl: [SITE.url + v.poster], uploadDate: iso(v.d), duration: `PT${v.dur}S`,
+    ...(v.youtube ? { embedUrl: `https://www.youtube.com/embed/${v.youtube}` } : { contentUrl: SITE.url + v.video }),
+    publisher: { '@type': 'NewsMediaOrganization', name: SITE.name, url: SITE.url + '/' } };
+}
+function shortsList() {
+  const body = `<div class="crumb"><a href="/">홈</a> › 숏폼 브리핑</div><div class="sechead"><h1>숏폼 브리핑</h1><p>매주 화요일과 금요일, 고용 동향과 정책 기사를 1분 안에 정리한 세로 영상입니다. 지난 편을 모두 다시 볼 수 있습니다.</p><div class="by meta">담당: 노동시장팀 · 영상 ${V.length}편</div></div>
+ <ul class="vgrid">${V.map(vcard).join('') || '<li><p class="empty">아직 영상이 없습니다.</p></li>'}</ul>`;
+  return layout({ title: '숏폼 브리핑', desc: '고용 동향과 정책 기사를 1분 안에 정리한 잡플레어 뉴스 숏폼 영상 모음', canonical: '/shorts/', cur: 'shorts', body,
+    ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '숏폼 브리핑', url: SITE.url + '/shorts/' }] });
+}
+function shortPage(v) {
+  const i = V.indexOf(v), prev = V[i + 1], next = V[i - 1];
+  const srcs = srcList(v);
+  const body = `<div class="crumb"><a href="/">홈</a> › <a href="/shorts/">숏폼 브리핑</a></div>
+ <div class="vpage">${player(v)}<div><span class="tag">[${esc(v.k)}]</span><h1>${esc(v.t)}</h1><p class="l">${esc(v.l)}</p>${vmeta(v)}
+ ${v.script?.length ? `<h3>영상 대본</h3><ol class="vscript">${v.script.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+ <div class="src"><b>자료</b> ${srcs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>` : esc(x[0])).join('<br>')}</div>
+ ${sponsorLine(v)}${v.aiVoice ? '<p class="ai">이 영상의 음성은 AI 합성 음성입니다. 수치는 원문 자료와 대조해 편집부가 검수했습니다.</p>' : ''}
+ <div class="vnav">${prev ? `<a href="${shortUrl(prev)}">‹ 이전 편: 제${prev.no}호</a>` : '<span></span>'}<a href="/shorts/">전체 목록</a>${next ? `<a href="${shortUrl(next)}">다음 편: 제${next.no}호 ›</a>` : '<span></span>'}</div></div></div>`;
+  return layout({ title: `${v.t} (숏폼 브리핑 제${v.no}호)`, desc: v.l, canonical: shortUrl(v), cur: 'shorts', body, ld: [videoLd(v)],
+    og: { type: 'video.other', extra: `<meta property="og:image" content="${esc(SITE.url + v.poster)}">\n` } });
+}
+
 function home() {
   const news = A.filter(a => !a.pr);
   const h = news.find(a => a.pin) || news[0];
@@ -135,6 +181,7 @@ function home() {
  <div class="side"><h2>최신 기사</h2><ul class="list">${latest.map(li).join('')}</ul>${dueBox(4)}</div></div>
  <div class="stats-h"><b>고용 지표 · ${esc(STATS.period)}</b><a class="meta" href="${esc(STATS.link)}">${esc(STATS.linkLabel)} ›</a></div>
  <div class="stats">${STATS.items.map(s => `<a href="${esc(STATS.link)}"><div class="s">${esc(s.label)}</div><div class="v">${esc(s.value)}</div><div class="c ${s.good ? 'up' : 'down'}">${esc(s.change)}</div><div class="s">${esc(s.note)}</div></a>`).join('')}</div>
+ ${shortsBlock()}
  <div class="blks">${HOME_BLOCKS.map(blk).join('')}</div>
  ${of('news').length ? `<div class="band-co"><div class="lab">잡플레어 소식<small>발행사 소식</small></div><ul>${of('news').slice(0, 4).map(a => `<li><a href="${artUrl(a)}"><span class="hl">${esc(a.t)}</span></a><br>${mt(a)}</li>`).join('')}</ul></div>` : ''}`;
   return layout({ canonical: '/', cur: 'home', body });
@@ -228,7 +275,7 @@ function rss() {
 }
 function sitemap() {
   const u = (loc, mod) => `<url><loc>${SITE.url}${loc}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u('/', A[0] && iso(A[0].up || A[0].d)), ...SECTIONS.map(s => u(secUrl(s.id))), u('/about/'), ...A.map(a => u(artUrl(a), iso(a.up || a.d)))].join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u('/', A[0] && iso(A[0].up || A[0].d)), ...SECTIONS.map(s => u(secUrl(s.id))), u('/about/'), ...(V.length ? [u('/shorts/', iso(V[0].d))] : []), ...V.map(v => u(shortUrl(v), iso(v.d))), ...A.map(a => u(artUrl(a), iso(a.up || a.d)))].join('\n')}\n</urlset>\n`;
 }
 
 // ---------- 쓰기 ----------
@@ -243,11 +290,14 @@ write('index.html', home());
 for (const s of SECTIONS) write(`section/${s.id}/index.html`, list(s.id));
 for (const a of A) write(`article/${a.id}/index.html`, art(a));
 write('about/index.html', about());
+write('shorts/index.html', shortsList());
+for (const v of V) write(`shorts/${v.id}/index.html`, shortPage(v));
 write('404.html', notFound());
 write('rss.xml', rss());
 write('sitemap.xml', sitemap());
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
 fs.copyFileSync(path.join(ROOT, 'site/style.css'), path.join(OUT, 'style.css'));
 if (fs.existsSync(path.join(ROOT, 'images'))) fs.cpSync(path.join(ROOT, 'images'), path.join(OUT, 'images'), { recursive: true });
+if (fs.existsSync(path.join(ROOT, 'media'))) fs.cpSync(path.join(ROOT, 'media'), path.join(OUT, 'media'), { recursive: true });
 write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 4c2 9 11 12 11 23a11 11 0 0 1-22 0c0-6 4-9 5-14 2 4 4 5 6 6-1-6-2-10 0-15z" fill="#d9381e"/></svg>`);
-console.log(`built ${A.length} articles, ${SECTIONS.length} sections → public/`);
+console.log(`built ${A.length} articles, ${V.length} shorts, ${SECTIONS.length} sections → public/`);
