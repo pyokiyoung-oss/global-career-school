@@ -20,7 +20,7 @@ const LOOKBACK = Number(process.env.LOOKBACK_DAYS || 7);
 const IMAGES_ONLY = args.includes('--images-only');
 const MAX_AI_IMAGES = Number(process.env.MAX_AI_IMAGES || 3);
 // AI 이미지를 만들 섹션(고용 지표·발행사 소식은 제외)
-const AI_IMAGE_SECTIONS = (process.env.AI_IMAGE_SECTIONS || 'policy,training,youth,midlife,support,analysis').split(',');
+const AI_IMAGE_SECTIONS = (process.env.AI_IMAGE_SECTIONS || 'policy,training,youth,midlife,support,trends,analysis').split(',');
 let aiMade = 0;
 const UA = 'Mozilla/5.0 (compatible; JobFlareNewsBot/0.1; +https://shedu.shop/about/)';
 
