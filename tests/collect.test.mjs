@@ -65,3 +65,8 @@ test('보도자료 첨부에서 사진만 고르고 캡션을 만든다', () => 
   assert.equal(captionFromName(P[0].name), '대학일자리플러스센터 설명회');
   assert.match(imagePrompt({ t: '제목', l: '요약' }), /글자·숫자·로고·실존 인물/);
 });
+
+test('그래프 숫자도 원문과 대조한다', () => {
+  const a = { d: '2026-12-03 00:00', t: '', l: '', b: [], charts: [{ title: '', items: [{ label: '2026년', value: 988, text: '988억 원' }, { label: '2027년', value: 4985, text: '4,985억 원' }] }] };
+  assert.deepEqual(verifyNumbers(a, '올해 988억 원에서 내년 4,895억 원으로').missing, ['4985']);
+});

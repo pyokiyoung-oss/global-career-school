@@ -21,7 +21,7 @@ function sourceNumbers(source) {
 }
 
 export function draftText(a) {
-  return [a.t, a.l, ...(a.f || []).map(r => r[1]), ...(a.b || []), a.tip || ''].join('\n');
+  return [a.t, a.l, ...(a.f || []).map(r => r[1]), ...(a.b || []), a.tip || '', ...(a.charts || []).flatMap(c => c.items.map(i => i.text))].join('\n');
 }
 
 // 반환: { ok, missing: [숫자...] }

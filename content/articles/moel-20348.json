@@ -34,5 +34,35 @@
   "src": [
     "고용노동부 보도자료 「(참고) 2027년도 고용노동부 예산 국회 의결」 (2026.12.3)",
     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20348"
+  ],
+  "charts": [
+    {
+      "title": "고용노동부 예산 추이",
+      "unit": "조 원",
+      "source": "고용노동부 보도자료(2026.12.3)",
+      "items": [
+        {
+          "label": "2025년",
+          "value": 35.3,
+          "text": "35.3조 원"
+        },
+        {
+          "label": "2026년",
+          "value": 37.7,
+          "text": "37.7조 원"
+        },
+        {
+          "label": "2027년 정부안",
+          "value": 39,
+          "text": "39.0조 원"
+        },
+        {
+          "label": "2027년 확정",
+          "value": 39.1,
+          "text": "39.1조 원",
+          "hi": true
+        }
+      ]
+    }
   ]
 }

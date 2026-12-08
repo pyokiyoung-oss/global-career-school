@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, SECTIONS, HOME_BLOCKS } from '../site/config.mjs';
 import { findLocalImage } from './lib/images.mjs';
+import { renderCharts } from './lib/chart.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public');
@@ -191,6 +192,7 @@ function art(a) {
  <div class="byl"><span><b>${SITE.name} ${esc(s.desk)}</b></span><span>입력 <span class="d">${esc(a.d)}</span></span>${a.up ? `<span>수정 <span class="d">${esc(a.up)}</span></span>` : ''}<span>${minutes(a)}분 분량</span></div></header>
  ${figure(a)}
  <div class="body">${a.f?.length ? `<table class="facts">${a.f.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` : ''}
+ ${renderCharts(a)}
  ${(a.b || []).map((p, i) => `<p>${esc(p)}</p>${i === 0 && a.b.length > 1 && !a.pr ? slot() : ''}`).join('')}
  ${a.tip ? `<h3>잡플레어의 해설</h3><p>${esc(a.tip)}</p>` : ''}
  <div class="src"><b>원문</b> ${srcs.map(x => x[1]?.startsWith('http') ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>` : x[1] ? `<a href="${esc(x[1])}">${esc(x[0])}</a>` : esc(x[0])).join('<br>')}</div>
