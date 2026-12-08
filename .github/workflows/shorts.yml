@@ -1,0 +1,71 @@
+# 숏폼 브리핑 제작: shorts/src/<편>.json(대본·도표)을 고치는 PR이 올라오면,
+# 타입캐스트 음성 + 세로 영상 + 자막 + 사이트 게재 파일을 만들어 같은 PR에 커밋합니다.
+# 편집자는 PR 미리보기에서 영상을 확인하고 병합하면 사이트 숏폼 코너에 게재됩니다.
+# 수동 실행(Run workflow): 목소리 목록·샘플 만들기(voices), 특정 편 다시 만들기(render).
+# 필요: 저장소 Secret TYPECAST_API_KEY
+name: 숏폼 제작
+
+on:
+  pull_request:
+    paths: ['shorts/src/**', 'scripts/shorts/**', '.github/workflows/shorts.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'voices = 목소리 목록·샘플, render = 영상 만들기'
+        type: choice
+        options: [render, voices]
+        default: render
+      episode:
+        description: 'render: 편 ID(예: ep02). 비우면 대본이 바뀐 편 전부'
+        default: ''
+      samples:
+        description: 'voices: 샘플 만들 목소리 ID(쉼표로) 또는 auto'
+        default: 'auto'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shorts-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - name: 글꼴·도구 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg >/dev/null
+          pip install -q pillow numpy
+      - name: 목소리 목록·샘플 (수동 실행, 또는 PR에서 아직 목록이 없고 키가 있을 때)
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'voices') || github.event_name == 'pull_request'
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            if [ -z "$TYPECAST_API_KEY" ] || [ -f shorts/voices-ko.json ]; then exit 0; fi
+            python3 scripts/shorts/voices.py --samples auto
+          else
+            python3 scripts/shorts/voices.py --samples "${{ inputs.samples }}"
+          fi
+        env:
+          TYPECAST_API_KEY: ${{ secrets.TYPECAST_API_KEY }}
+      - name: 영상 만들기
+        if: github.event_name == 'pull_request' || inputs.mode == 'render'
+        run: |
+          if [ -n "${{ inputs.episode }}" ]; then python3 scripts/shorts/render.py "shorts/src/${{ inputs.episode }}.json"
+          else python3 scripts/shorts/render.py --changed; fi
+        env:
+          TYPECAST_API_KEY: ${{ secrets.TYPECAST_API_KEY }}
+      - name: 결과 커밋
+        run: |
+          git config user.name "jobflare-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A media/shorts content/shorts shorts
+          if git diff --cached --quiet; then echo "바뀐 결과물 없음"; exit 0; fi
+          git commit -m "숏폼 결과물 생성 (${{ github.event_name }})"
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}

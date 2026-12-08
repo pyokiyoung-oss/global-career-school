@@ -72,3 +72,11 @@ node scripts/collect.mjs --dry-run   # 접속·분류만 점검
 
 ## 다음 단계(키가 필요한 소스)
 - 기업마당 지원사업 공고 → 취업지원사업 섹션 (기업마당 API 키)
+
+## 숏폼 브리핑 (유튜브 쇼츠 + 사이트 숏폼 코너)
+주 2회(화·금) 고용 동향·정책을 1분 안팎 세로 영상으로 만듭니다. 음성과 영상이 GitHub에서 한 번에 만들어집니다.
+1. `shorts/src/epNN.json`에 대본과 도표 숫자를 씁니다(형식은 `ep01.json` 참고). 시작 멘트("M월 D일 X요일, 서울현대교육재단이 후원하는 잡플레어 뉴스입니다."), 사이트 안내, 끝 멘트("이 영상은 서울현대교육재단이 후원합니다.")는 자동으로 붙습니다.
+2. 이 파일을 고치는 PR을 올리면 Actions 「숏폼 제작」이 타입캐스트 음성(Secret `TYPECAST_API_KEY`)으로 `media/shorts/epNN.mp4`·`.jpg`·`.srt`와 `content/shorts/epNN.json`을 만들어 같은 PR에 커밋합니다.
+3. 미리보기에서 영상을 확인하고 PR을 병합하면 메인 "숏폼 브리핑"과 `/shorts/`에 게재됩니다. `media/shorts/epNN.mp4`를 받아 유튜브에 올리고, 영상 ID를 `shorts/src/epNN.json`의 `"youtube"`에 넣으면 사이트도 유튜브 플레이어로 바뀝니다.
+
+목소리는 대본 파일의 `"voice"`(타입캐스트 목소리 ID, 속도 `tempo`, 음높이 `pitch`, 감정 `emotion`)로 정합니다. 후보는 Actions > 숏폼 제작 > Run workflow에서 mode `voices`로 실행하면 `shorts/voices-ko.json`과 `shorts/samples/*.mp3`로 나옵니다. 키 없이 화면만 점검하려면 `python3 scripts/shorts/render.py shorts/src/ep01.json --dummy`.
