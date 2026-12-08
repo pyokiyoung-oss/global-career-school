@@ -25,7 +25,7 @@ def F(p, s):
 WEEK = '월화수목금토일'
 
 # ---------- 음성 ----------
-DEFAULT_VOICE = {"model": "ssfm-v30", "tempo": 0.95, "pitch": 0, "emotion": "normal", "intensity": 1.0}
+DEFAULT_VOICE = {"id": "tc_68d4b115f0486108a7eefb37", "model": "ssfm-v30", "tempo": 1.0, "pitch": 0, "emotion": "normal", "intensity": 1.0}
 
 def typecast(text, v, prev='', nxt=''):
     key = os.environ.get('TYPECAST_API_KEY')
@@ -288,6 +288,7 @@ def render(spec_path, use_dummy=False):
     os.makedirs(os.path.join(ROOT, 'content', 'shorts'), exist_ok=True)
     with open(os.path.join(ROOT, 'content', 'shorts', f'{vid}.json'), 'w') as f: json.dump(site, f, ensure_ascii=False, indent=2); f.write('\n')
     print(f'{vid}: {total:.1f}초, {len(subs)}문장 → {mp4}')
+    if total > 60: print(f'::warning::{vid}가 {total:.0f}초로 1분을 넘습니다. 대본을 줄이거나 voice.tempo를 올리세요.')
 
 def changed():
     src = os.path.join(ROOT, 'shorts', 'src'); out = []

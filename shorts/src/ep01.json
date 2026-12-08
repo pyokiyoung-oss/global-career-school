@@ -16,9 +16,10 @@
   ]
  ],
  "voice": {
-  "id": "",
+  "id": "tc_68d4b115f0486108a7eefb37",
+  "name": "강일",
   "model": "ssfm-v30",
-  "tempo": 0.95,
+  "tempo": 1.0,
   "pitch": 0,
   "emotion": "normal",
   "intensity": 1.0
