@@ -43,6 +43,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           MAX_NEW: ${{ inputs.max_new || '6' }}
       - name: 고용 지표 갱신(KOSIS, 새 달 자료가 나왔을 때만)
         if: ${{ !inputs.images_only }}

@@ -12,7 +12,7 @@ import { MOEL_BASE, moelViewUrl, parseList, parseView } from './lib/moel.mjs';
 import { classify, excerptDraft, aiDraft } from './lib/draft.mjs';
 import { SECTIONS } from '../site/config.mjs';
 import { verifyNumbers } from './lib/verify.mjs';
-import { SOURCES, MANUAL, NOISE, parseRss, parseBoard, itemKey } from './lib/sources.mjs';
+import { SOURCES, MANUAL, NOISE, parseRss, parseBoard, parseKoreaApi, koreaApiUrl, itemKey } from './lib/sources.mjs';
 import { findPhotos, captionFromName, download, aiImage, imagePrompt, findLocalImage } from './lib/images.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -113,12 +113,17 @@ async function collectOthers() {
   let made = 0, leadCount = 0;
   for (const src of SOURCES) {
     let items;
+    if (src.keyEnv && !process.env[src.keyEnv] && !FIX) { report.sources.push({ name: src.name, n: 0, why: `${src.keyEnv} 키가 없어 건너뜀` }); continue; }
     try {
-      const raw = await get(src.url, `src-${src.id}.${src.type === 'rss' ? 'xml' : 'html'}`);
-      items = src.type === 'rss' ? parseRss(raw) : parseBoard(raw, src);
+      const url = src.type === 'api' ? koreaApiUrl(src.url, process.env[src.keyEnv] || '') : src.url;
+      const raw = await get(url, `src-${src.id}.${src.type === 'board' ? 'html' : 'xml'}`);
+      items = src.type === 'rss' ? parseRss(raw) : src.type === 'api' ? parseKoreaApi(raw) : parseBoard(raw, src);
+      if (src.skipMinister) items = items.filter(it => !src.skipMinister.test(it.minister || ''));
     } catch (e) {
       if (FIX && e.code === 'ENOENT') continue;
-      report.sources.push({ name: src.name, n: 0, why: e.message }); continue;
+      // 인증키가 든 주소는 보고서에 남기지 않습니다
+      const why = src.keyEnv ? e.message.replace(/https?:\/\/\S+/g, src.url) : e.message;
+      report.sources.push({ name: src.name, n: 0, why }); continue;
     }
     if (!items.length) { report.sources.push({ name: src.name, n: 0, why: '목록을 읽지 못함(누리집 구조가 바뀌었는지 확인 필요)' }); continue; }
     report.sources.push({ name: src.name, n: items.length });
@@ -130,12 +135,15 @@ async function collectOthers() {
       const sec = classify(it.title) || (src.strict ? null : src.sec || null);
       if (!sec) { state.seen[key] = { date: it.date, status: 'skipped' }; continue; }
 
-      if (src.mode === 'draft' && it.body && made < MAX_NEW) {
+      // 정책브리핑: 부처 보도자료(공공누리 1유형)만 초안, 정책브리핑 자체 기사는 취재 후보
+      const draftable = src.type !== 'api' || (it.brief && /1/.test(it.kogl || '1'));
+      if (src.mode === 'draft' && draftable && it.body && made < MAX_NEW) {
         const draft = excerptDraft(it, sec);
         if (draft.b.length) {
-          const id = `${src.id}-${(it.url.match(/(\d+)\/?$/) || [, Date.now()])[1]}`;
+          const id = `${src.id}-${(it.url.match(/(\d+)\/?$/) || it.url.match(/newsId=(\d+)/) || [, Date.now()])[1]}`;
           if (DRY) { report.added.push({ id, sec, title: it.title, how: 'dry-run' }); continue; }
-          const article = { id, ...draft, d: `${it.date} 18:00`, src: [`${src.credit} 「${it.title}」 (${it.date.replace(/-/g, '.')})`, it.url], auto: true, collectedAt: kstStamp() };
+          const credit = it.minister ? `${it.minister}(${src.credit})` : src.credit;
+          const article = { id, ...draft, d: `${it.date} 18:00`, src: [`${credit} 「${it.title}」 (${it.date.replace(/-/g, '.')})`, it.url], auto: true, collectedAt: kstStamp() };
           const check = verifyNumbers(article, it.title + '\n' + it.body, { year: it.date.slice(0, 4) });
           if (!check.ok) { article.hold = true; article.holdReasons = [`원문에 없는 숫자: ${check.missing.join(', ')}`]; }
           await attachImage(article, null);
@@ -149,7 +157,7 @@ async function collectOthers() {
         }
       }
       if (leadCount >= MAX_LEADS) break;
-      const lead = { key, source: src.credit, title: it.title, url: it.url, date: it.date, sec, found: kstStamp().slice(0, 10) };
+      const lead = { key, source: it.minister ? `${src.credit}·${it.minister}` : src.credit, title: it.title, url: it.url, date: it.date, sec, found: kstStamp().slice(0, 10) };
       report.leads.push(lead);
       if (!DRY) { leads.push(lead); state.seen[key] = { date: it.date, status: 'lead' }; }
       leadCount++;

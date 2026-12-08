@@ -20,6 +20,8 @@ jobs:
       - run: npm run build
       - name: 고용노동부 보도자료 접속 점검(저장하지 않음)
         run: node scripts/collect.mjs --dry-run
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - name: KOSIS 고용 지표 접속 점검(저장하지 않음, 키가 없으면 건너뜀)
         run: node scripts/stats.mjs --dry-run
         env:
