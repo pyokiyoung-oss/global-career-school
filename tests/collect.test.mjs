@@ -27,7 +27,10 @@ test('취업 관련 자료만 섹션을 붙인다', () => {
   assert.equal(classify('2027년 대학일자리플러스센터 신규·전환 대학 모집'), 'youth');
   assert.equal(classify('(참고) 정부, 정년연장 특위 법안 발의 결정 존중'), 'midlife');
   assert.equal(classify('청년과 함께 클 기업을 찾습니다! 2027년 K-뉴딜 아카데미 참여기업 모집'), 'training');
-  assert.equal(classify('노사발전재단, 택배노동자의 따뜻하고 안전한 겨울나기 지원', '한랭질환 예방 캠페인'), null);
+  assert.equal(classify('노사발전재단, 택배노동자의 따뜻하고 안전한 겨울나기 지원'), null);
+  assert.equal(classify('국민 아이디어로 더 안전한 건설현장 만든다'), null);
+  assert.equal(classify('「노동감독관 직무집행법」 시행으로, 노동이 존중받고 안전한 일터를 만들어 나가겠습니다.'), null);
+  assert.equal(classify('국민취업지원제도, 멈췄던 내일이 다시 출근합니다'), 'support');
 });
 
 test('숫자 대조: 원문에 없는 숫자를 잡는다', () => {

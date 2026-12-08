@@ -11,12 +11,12 @@ const RULES = [
   ['training', /직업훈련|직업능력|내일배움|훈련과정|국가기술자격|NCS|폴리텍|K-뉴딜 아카데미|능력개발/],
   ['youth', /청년|대학일자리|일경험|청년도전|첫 취업|유스개런티/],
   ['support', /국민취업지원|장려금|지원금|모집|참여기업|공모|구직촉진|고용센터|고용복지/],
-  ['policy', /고용보험|고용정책|일자리|고용노동부 예산|노동시장|취업|고용 안정|고용안정|육아휴직|최저임금|근로시간|노동시간/],
+  ['policy', /장애인.*고용|고용보험|고용정책|일자리|고용노동부 예산|노동시장|취업|고용 안정|고용안정|육아휴직|최저임금|근로시간|노동시간/],
 ];
-export function classify(title, body = '') {
-  const text = `${title}\n${body.slice(0, 1500)}`;
+// 제목만으로 판단합니다(본문은 산업안전·노사 자료에도 "일자리" 같은 말이 흔해 오분류가 많음).
+// AI 키가 있으면 AI가 관련성을 다시 판단합니다.
+export function classify(title) {
   for (const [sec, re] of RULES) if (re.test(title)) return sec;
-  for (const [sec, re] of RULES) if (re.test(text)) return sec;
   return null;
 }
 

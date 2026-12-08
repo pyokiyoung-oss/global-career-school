@@ -57,7 +57,7 @@ async function main() {
     catch (e) { report.errors.push(`${it.title}: ${e.message}`); continue; }
     if (!view.body) { report.errors.push(`${it.title}: 본문을 찾지 못함`); continue; }
     const item = { ...it, title: view.title || it.title, body: view.body };
-    const sec = classify(item.title, item.body);
+    const sec = classify(item.title);
 
     let draft = null, how = 'excerpt';
     if (process.env.ANTHROPIC_API_KEY && !DRY) {
