@@ -123,7 +123,7 @@ function heroThumb(h) {
 function home() {
   const news = A.filter(a => !a.pr);
   const h = news.find(a => a.pin) || news[0];
-  const latest = news.filter(a => a !== h).slice(0, 6);
+  const latest = news.filter(a => a !== h && !a.sample).slice(0, 6);
   const body = `<h1 class="skip">${esc(SITE.name)}</h1><div class="front"><div class="lead"><a href="${artUrl(h)}" class="hero">${heroThumb(h)}</a><a href="${artUrl(h)}"><h2 class="hl" style="font-size:clamp(28px,3.4vw,42px);line-height:1.18;margin:16px 0 10px">${esc(h.t)}</h2></a><p class="l">${esc(h.l)}</p>${mt(h)}</div>
  <div class="side"><h2>최신 기사</h2><ul class="list">${latest.map(li).join('')}</ul>${dueBox(4)}</div></div>
  <div class="stats-h"><b>고용 지표 · ${esc(STATS.period)}</b><a class="meta" href="${esc(STATS.link)}">${esc(STATS.linkLabel)} ›</a></div>
@@ -184,7 +184,7 @@ function art(a) {
  ${(a.b || []).length < 2 && !a.pr ? slot() : ''}</div>
  <section class="rel"><h2>관련 기사</h2><div class="relg">${rel.map(r => `<a href="${artUrl(r)}"><span class="hl">${ttl(r)}</span>${mt(r)}</a>`).join('')}</div></section>
  </article>
- <aside class="rail"><div class="side"><h2>최신 기사</h2><ul class="list">${A.filter(x => x !== a && !x.pr).slice(0, 5).map(li).join('')}</ul></div>${dueBox(3)}</aside></div>`;
+ <aside class="rail"><div class="side"><h2>최신 기사</h2><ul class="list">${A.filter(x => x !== a && !x.pr && !x.sample).slice(0, 5).map(li).join('')}</ul></div>${dueBox(3)}</aside></div>`;
   const og = { type: 'article', extra: `<meta property="article:published_time" content="${iso(a.d)}">\n<meta property="article:modified_time" content="${iso(a.up || a.d)}">\n<meta property="article:section" content="${esc(s.name)}">\n` };
   return layout({ title: a.t, desc: a.l, canonical: artUrl(a), cur: s.id, body, ld: newsLd(a), og });
 }
