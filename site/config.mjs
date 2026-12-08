@@ -16,11 +16,10 @@ export const SECTIONS = [
   { id: 'youth', name: '청년', desk: '청년부', intro: '청년 일자리 사업 공고와 청년 정책 변화를 마감일과 신청 방법 중심으로 전합니다.' },
   { id: 'midlife', name: '중장년', desk: '중장년부', intro: '재취업 지원, 신중년 일자리, 전직 지원 제도를 40대 이상 독자의 눈높이로 정리합니다.' },
   { id: 'support', name: '취업지원사업', desk: '경제부', intro: '정부·지자체 취업 지원사업 모집 공고와 마감 안내를 매일 업데이트합니다.' },
-  { id: 'jobs', name: '채용 속보', desk: '채용부', intro: '공공기관 채용 공고를 모집 분야·자격·일정 틀로 정리합니다.' },
   { id: 'data', name: '고용 지표', desk: '데이터팀', intro: '월간 고용동향과 실업률, 업종별 고용 지표를 발표 당일 정리합니다.' },
   { id: 'analysis', name: '분석·가이드', desk: '편집진', intro: '한 주의 정책 흐름을 해설하고, 지원금 신청법 같은 실용 가이드를 씁니다.' },
   { id: 'news', name: '잡플레어 소식', desk: '편집진', intro: '발행사 잡플레어의 공지와 행사·제휴 소식입니다. 보도 기사와 구분해 "발행사 소식"으로 표기합니다.' },
 ];
 
 // 메인 화면의 섹션 블록 순서
-export const HOME_BLOCKS = ['youth', 'policy', 'training', 'analysis', 'support', 'jobs', 'data', 'midlife'];
+export const HOME_BLOCKS = ['youth', 'policy', 'training', 'analysis', 'support', 'data', 'midlife'];
