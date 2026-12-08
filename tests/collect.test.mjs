@@ -135,3 +135,37 @@ test('수집기 전체를 저장된 원문으로 돌려 본다', async () => {
   assert.match(out, /2030청년자문단/);
   assert.doesNotMatch(out, /민간위탁기관/);
 });
+
+import { parseKosis, buildStats, buildSeries, streak, kosisUrl } from '../scripts/lib/kosis.mjs';
+
+test('KOSIS 경제활동인구 표로 고용 지표 띠를 만든다(2026년 10월 고용동향과 같은 값)', () => {
+  const t = parseKosis(fx('kosis-dt_1da7002s.json'));
+  const s = buildStats(t, { articleExists: slug => slug === 'employment-2026-10' });
+  assert.equal(s.period, '2026년 10월');
+  assert.equal(s.link, '/article/employment-2026-10/');
+  assert.deepEqual(s.items.map(x => [x.label, x.value, x.change, x.good]), [
+    ['취업자', '2,917.9만', '+13.9만', true],
+    ['고용률 15~64세', '70.4%', '+0.3%p', true],
+    ['실업률', '2.0%', '-0.2%p', true],
+    ['청년 고용률', '42.9%', '-1.7%p', false],
+  ]);
+  assert.equal(buildStats(t).link, '/section/labor/');
+  assert.deepEqual(buildSeries(t).periods, ['2025.10', '2026.10']);
+});
+
+test('KOSIS 오류 응답과 빠진 행은 오류로 알린다', () => {
+  assert.throws(() => parseKosis('{"err":"20","errMsg":"필수요청변수값이 누락되었습니다."}'), /필수요청변수/);
+  const t = parseKosis(fx('kosis-dt_1da7002s.json'));
+  delete t['15-29세'];
+  assert.throws(() => buildStats(t), /15-29세/);
+  assert.match(kosisUrl('K'), /tblId=DT_1DA7002S/);
+});
+
+test('전년 동월 대비 연속 하락 개월 수를 센다', () => {
+  const s = {};
+  for (let y = 2023; y <= 2026; y++) for (let m = 1; m <= 12; m++) s[`${y}${String(m).padStart(2, '0')}`] = 50 - (y - 2023) - (y === 2026 ? 0.5 : 0);
+  // 2024·2025·2026 모두 전년보다 낮음 → 2024.01부터 2026.12까지 36개월, 2023은 비교 불가라 '이상'
+  assert.deepEqual(streak(s, '202612'), { dir: -1, n: 36, capped: true });
+  s['202501'] = 60; // 2025.01은 전년보다 높음 → 2025.02부터 끊김
+  assert.deepEqual(streak(s, '202612'), { dir: -1, n: 23, capped: false });
+});
