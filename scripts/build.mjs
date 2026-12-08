@@ -37,7 +37,6 @@ const of = id => A.filter(a => a.sec === id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const day = d => d.slice(0, 10).replace(/-/g, '.');
 const iso = d => d.replace(' ', 'T') + ':00+09:00';
-const minutes = a => a.m || Math.max(1, Math.round([a.l, ...(a.b || []), a.tip || ''].join('').length / 500));
 const srcList = a => Array.isArray(a.src?.[0]) ? a.src : [a.src];
 const artUrl = a => `/article/${a.id}/`;
 const secUrl = id => `/section/${id}/`;
@@ -58,7 +57,7 @@ function dueList() {
 const spark = '<svg class="sp" viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff6a4a"><circle cx="70" cy="30" r="5"/><circle cx="52" cy="18" r="2.6"/><circle cx="84" cy="50" r="3"/><circle cx="88" cy="16" r="2"/><circle cx="60" cy="46" r="1.8"/></g><g stroke="#ff6a4a" stroke-width="2" stroke-linecap="round"><path d="M70 14v6M70 40v6M54 30h6M80 30h6"/></g></svg>';
 const photo = (a, sm) => `<div class="thumb ph${sm ? ' sm' : ''}"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.t)}" loading="lazy" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}</div>`;
 const thumb = (a, sm) => a.img ? photo(a, sm) : `<div class="thumb${sm ? ' sm' : ''}">${spark}<span class="k">[${esc(a.k)}]</span><span class="t">${esc(a.t)}</span><span class="b"><span>${SITE.name}</span><span>${esc(sec(a.sec).desk)} · ${day(a.d)}</span></span></div>`;
-const mt = a => `<span class="meta">${esc(sec(a.sec).desk)} · <span class="d">${day(a.d)}</span> · <span class="d">${minutes(a)}분 분량</span></span>`;
+const mt = a => `<span class="meta">${esc(sec(a.sec).desk)} · <span class="d">${day(a.d)}</span></span>`;
 const ttl = a => `<span class="tag">[${esc(a.k)}]</span> ${esc(a.t)}${a.sample ? ' <span class="closed">예시</span>' : ''}${a.closed ? '<span class="closed">마감</span>' : ''}`;
 const li = a => `<li><a href="${artUrl(a)}"><span class="hl">${ttl(a)}</span></a>${mt(a)}</li>`;
 const dueBox = (n = 4) => { const L = dueList().slice(0, n); return `<div class="due"><h2>다가오는 마감</h2><ul class="list">${L.map(d => `<li><span class="dd">${d.dd}</span><span>${d.url ? `<a href="${esc(d.url)}">${esc(d.title)}</a>` : esc(d.title)} <span class="meta d">${d.md}</span></span></li>`).join('') || '<li><span></span><span class="meta">이번 주 마감 일정이 없습니다.</span></li>'}</ul></div>`; };
@@ -189,7 +188,7 @@ function art(a) {
   const srcs = srcList(a);
   const body = `<div class="art"><article><div class="crumb"><a href="/">홈</a> › <a href="${secUrl(s.id)}">${esc(s.name)}</a></div>
  <header>${a.pr ? '<div class="pr">발행사 소식 · 이 글은 보도 기사가 아닌 잡플레어의 공지입니다.</div>' : ''}${a.sample ? '<div class="pr">화면 구성을 보여 주는 예시 기사입니다. 실제 공고·수치가 아닌 부분이 있습니다.</div>' : ''}<span class="tag">[${esc(a.k)}]</span>${a.closed ? '<span class="closed">마감</span>' : ''}<h1>${esc(a.t)}</h1><p class="l">${esc(a.l)}</p>
- <div class="byl"><span><b>${SITE.name} ${esc(s.desk)}</b></span><span>입력 <span class="d">${esc(a.d)}</span></span>${a.up ? `<span>수정 <span class="d">${esc(a.up)}</span></span>` : ''}<span>${minutes(a)}분 분량</span></div></header>
+ <div class="byl"><span><b>${SITE.name} ${esc(s.desk)}</b></span><span>입력 <span class="d">${esc(a.d)}</span></span>${a.up ? `<span>수정 <span class="d">${esc(a.up)}</span></span>` : ''}</div></header>
  ${figure(a)}
  <div class="body">${a.f?.length ? `<table class="facts">${a.f.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>` : ''}
  ${renderCharts(a)}
