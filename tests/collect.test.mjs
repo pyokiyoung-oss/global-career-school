@@ -32,6 +32,9 @@ test('취업 관련 자료만 섹션을 붙인다', () => {
   assert.equal(classify('국민 아이디어로 더 안전한 건설현장 만든다'), null);
   assert.equal(classify('「노동감독관 직무집행법」 시행으로, 노동이 존중받고 안전한 일터를 만들어 나가겠습니다.'), null);
   assert.equal(classify('국민취업지원제도, 멈췄던 내일이 다시 출근합니다'), 'support');
+  assert.equal(classify('2026년 10월 사업체노동력조사 결과'), 'trends');
+  assert.equal(classify('2026년 10월 고용행정 통계로 본 노동시장 동향'), 'trends');
+  assert.equal(classify('2026년 10월 고용동향'), 'data');
 });
 
 test('숫자 대조: 원문에 없는 숫자를 잡는다', () => {

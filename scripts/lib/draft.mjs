@@ -5,7 +5,8 @@ import { SECTIONS } from '../../site/config.mjs';
 
 // 섹션 분류 규칙 (위에서부터 먼저 맞는 것). null이면 취업·고용과 관련이 적어 건너뜀
 const RULES = [
-  ['data', /고용동향|고용률|실업률|취업자 수|사업체노동력|노동력조사|고용행정 통계/],
+  ['trends', /고용행정 통계|노동시장 동향|사업체노동력|노동력조사|인력수요|빈일자리|채용 계획|채용계획|신규채용|채용 규모|고용이슈/],
+  ['data', /고용동향|고용률|실업률|취업자 수/],
   ['midlife', /중장년|신중년|고령자|고령사회|정년|전직지원|재취업|50대|60대/],
   ['training', /직업훈련|직업능력|내일배움|훈련과정|국가기술자격|NCS|폴리텍|K-뉴딜 아카데미|능력개발/],
   ['youth', /청년|대학일자리|일경험|청년도전|첫 취업|유스개런티/],
@@ -19,7 +20,7 @@ export function classify(title) {
   return null;
 }
 
-const KICKER = { policy: '정책 브리핑', training: '훈련 동향', youth: '청년사업', midlife: '중장년', support: '취업지원사업', data: '고용동향' };
+const KICKER = { policy: '정책 브리핑', training: '훈련 동향', youth: '청년사업', midlife: '중장년', support: '취업지원사업', trends: '채용 동향', data: '고용동향' };
 
 // 보도자료 머리의 "- 부제 -" 줄과 끝의 "문의:" 줄을 나눠 정리
 export function splitRelease(body) {
