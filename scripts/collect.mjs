@@ -49,10 +49,11 @@ async function get(url, fixtureName) {
 const kst = () => new Date(Date.now() + 9 * 3600e3);
 const kstStamp = () => kst().toISOString().slice(0, 16).replace('T', ' ');
 const statePath = path.join(ROOT, 'data/collected.json');
-const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : { moel: {} };
+// --fixtures(테스트)는 저장소의 수집 기록과 무관하게 빈 상태로 돌립니다
+const state = !FIX && fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : { moel: {} };
 state.seen ||= {};
 const leadsPath = path.join(ROOT, 'data/leads.json');
-const leads = fs.existsSync(leadsPath) ? JSON.parse(fs.readFileSync(leadsPath, 'utf8')) : [];
+const leads = !FIX && fs.existsSync(leadsPath) ? JSON.parse(fs.readFileSync(leadsPath, 'utf8')) : [];
 const MAX_LEADS = Number(process.env.MAX_LEADS || 40);
 const report = { added: [], held: [], skipped: [], errors: [], photos: [], noImage: [], leads: [], sources: [] };
 
@@ -165,7 +166,7 @@ async function collectOthers() {
   }
   // 취재 후보는 90일치만 보관
   const keep = new Date(kst().getTime() - 90 * 864e5).toISOString().slice(0, 10);
-  if (!DRY) fs.writeFileSync(leadsPath, JSON.stringify(leads.filter(l => l.date >= keep).sort((a, b) => b.date.localeCompare(a.date)), null, 2) + '\n');
+  if (!DRY && !FIX) fs.writeFileSync(leadsPath, JSON.stringify(leads.filter(l => l.date >= keep).sort((a, b) => b.date.localeCompare(a.date)), null, 2) + '\n');
 }
 
 // 사진 붙이기: 보도자료 사진 → (키가 있으면) AI 이미지 → 없으면 PR에 ChatGPT용 프롬프트 안내
@@ -252,7 +253,7 @@ try {
   report.errors.push(e.message);
   process.exitCode = 1;
 } finally {
-  if (!DRY && !IMAGES_ONLY) fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
+  if (!DRY && !IMAGES_ONLY && !FIX) fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
   const md = summary();
   console.log(md);
   fs.mkdirSync(path.join(ROOT, 'out'), { recursive: true });
