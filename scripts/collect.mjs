@@ -1,4 +1,6 @@
-// 매일 실행되는 수집기: 고용노동부 보도자료 → 기사 초안(content/articles/moel-번호.json)
+// 매일 실행되는 수집기
+//  1) 고용노동부 보도자료 → 기사 초안(content/articles/moel-번호.json)
+//  2) 다른 발굴처(scripts/lib/sources.mjs) → 본문이 있으면 기사 초안, 아니면 "취재 후보"(data/leads.json)
 //   node scripts/collect.mjs              수집하고 파일로 저장
 //   node scripts/collect.mjs --dry-run    접속·분류만 확인하고 저장하지 않음
 //   node scripts/collect.mjs --fixtures tests/fixtures   인터넷 대신 저장된 HTML로 실행(테스트용)
@@ -8,7 +10,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MOEL_BASE, moelViewUrl, parseList, parseView } from './lib/moel.mjs';
 import { classify, excerptDraft, aiDraft } from './lib/draft.mjs';
+import { SECTIONS } from '../site/config.mjs';
 import { verifyNumbers } from './lib/verify.mjs';
+import { SOURCES, MANUAL, NOISE, parseRss, parseBoard, itemKey } from './lib/sources.mjs';
 import { findPhotos, captionFromName, download, aiImage, imagePrompt, findLocalImage } from './lib/images.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,7 +34,11 @@ async function get(url, fixtureName) {
     try {
       const r = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9' }, signal: AbortSignal.timeout(30000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.text();
+      // 일부 기관 누리집은 EUC-KR로 내려옵니다
+      const buf = Buffer.from(await r.arrayBuffer());
+      const head = buf.subarray(0, 3000).toString('latin1');
+      const euc = /euc-kr|ks_c_5601/i.test((r.headers.get('content-type') || '') + head);
+      return new TextDecoder(euc ? 'euc-kr' : 'utf-8').decode(buf);
     } catch (e) {
       if (i === 2) throw new Error(`${url} 접속 실패: ${e.message}`);
       await new Promise(res => setTimeout(res, 3000 * (i + 1)));
@@ -42,7 +50,11 @@ const kst = () => new Date(Date.now() + 9 * 3600e3);
 const kstStamp = () => kst().toISOString().slice(0, 16).replace('T', ' ');
 const statePath = path.join(ROOT, 'data/collected.json');
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : { moel: {} };
-const report = { added: [], held: [], skipped: [], errors: [], photos: [], noImage: [] };
+state.seen ||= {};
+const leadsPath = path.join(ROOT, 'data/leads.json');
+const leads = fs.existsSync(leadsPath) ? JSON.parse(fs.readFileSync(leadsPath, 'utf8')) : [];
+const MAX_LEADS = Number(process.env.MAX_LEADS || 40);
+const report = { added: [], held: [], skipped: [], errors: [], photos: [], noImage: [], leads: [], sources: [] };
 
 async function main() {
   const cutoff = new Date(kst().getTime() - LOOKBACK * 864e5).toISOString().slice(0, 10);
@@ -95,6 +107,59 @@ async function main() {
   }
 }
 
+// 다른 발굴처: 목록을 읽어 관련 글만 고르고, 본문이 있으면 초안, 없으면 취재 후보로
+async function collectOthers() {
+  const cutoff = new Date(kst().getTime() - LOOKBACK * 864e5).toISOString().slice(0, 10);
+  let made = 0, leadCount = 0;
+  for (const src of SOURCES) {
+    let items;
+    try {
+      const raw = await get(src.url, `src-${src.id}.${src.type === 'rss' ? 'xml' : 'html'}`);
+      items = src.type === 'rss' ? parseRss(raw) : parseBoard(raw, src);
+    } catch (e) {
+      if (FIX && e.code === 'ENOENT') continue;
+      report.sources.push({ name: src.name, n: 0, why: e.message }); continue;
+    }
+    if (!items.length) { report.sources.push({ name: src.name, n: 0, why: '목록을 읽지 못함(누리집 구조가 바뀌었는지 확인 필요)' }); continue; }
+    report.sources.push({ name: src.name, n: items.length });
+    for (const it of items) {
+      if (!it.date || it.date < cutoff) continue;
+      const key = itemKey(src, it.url);
+      if (state.seen[key]) continue;
+      if (NOISE.test(it.title)) { state.seen[key] = { date: it.date, status: 'noise' }; continue; }
+      const sec = classify(it.title) || (src.strict ? null : src.sec || null);
+      if (!sec) { state.seen[key] = { date: it.date, status: 'skipped' }; continue; }
+
+      if (src.mode === 'draft' && it.body && made < MAX_NEW) {
+        const draft = excerptDraft(it, sec);
+        if (draft.b.length) {
+          const id = `${src.id}-${(it.url.match(/(\d+)\/?$/) || [, Date.now()])[1]}`;
+          if (DRY) { report.added.push({ id, sec, title: it.title, how: 'dry-run' }); continue; }
+          const article = { id, ...draft, d: `${it.date} 18:00`, src: [`${src.credit} 「${it.title}」 (${it.date.replace(/-/g, '.')})`, it.url], auto: true, collectedAt: kstStamp() };
+          const check = verifyNumbers(article, it.title + '\n' + it.body, { year: it.date.slice(0, 4) });
+          if (!check.ok) { article.hold = true; article.holdReasons = [`원문에 없는 숫자: ${check.missing.join(', ')}`]; }
+          await attachImage(article, null);
+          fs.mkdirSync(path.join(ROOT, 'data/sources'), { recursive: true });
+          fs.writeFileSync(path.join(ROOT, `data/sources/${id}.txt`), `${it.title}\n${it.date}\n${it.url}\n\n${it.body}\n`);
+          fs.writeFileSync(path.join(ROOT, `content/articles/${id}.json`), JSON.stringify(article, null, 2) + '\n');
+          state.seen[key] = { date: it.date, status: article.hold ? 'held' : 'drafted' };
+          (article.hold ? report.held : report.added).push({ id, sec, title: article.t, how: 'excerpt', why: article.holdReasons?.[0] });
+          made++;
+          continue;
+        }
+      }
+      if (leadCount >= MAX_LEADS) break;
+      const lead = { key, source: src.credit, title: it.title, url: it.url, date: it.date, sec, found: kstStamp().slice(0, 10) };
+      report.leads.push(lead);
+      if (!DRY) { leads.push(lead); state.seen[key] = { date: it.date, status: 'lead' }; }
+      leadCount++;
+    }
+  }
+  // 취재 후보는 90일치만 보관
+  const keep = new Date(kst().getTime() - 90 * 864e5).toISOString().slice(0, 10);
+  if (!DRY) fs.writeFileSync(leadsPath, JSON.stringify(leads.filter(l => l.date >= keep).sort((a, b) => b.date.localeCompare(a.date)), null, 2) + '\n');
+}
+
 // 사진 붙이기: 보도자료 사진 → (키가 있으면) AI 이미지 → 없으면 PR에 ChatGPT용 프롬프트 안내
 async function attachImage(article, raw) {
   if (article.img || findLocalImage(path.join(ROOT, 'images'), article.id)) return;
@@ -139,7 +204,7 @@ function mark(it, why) { state.moel[it.seq] = { date: it.date, status: 'skipped'
 function summary() {
   const L = [];
   L.push(IMAGES_ONLY ? `## 잡플레어 뉴스 기사 사진 채우기` : `## 잡플레어 뉴스 자동 수집 결과 (${kstStamp()} KST)`);
-  L.push(`새 초안 ${report.added.length}건 · 게재 보류 ${report.held.length}건 · 제외 ${report.skipped.length}건 · 사진 ${report.photos.length}건 · 오류 ${report.errors.length}건`, '');
+  L.push(`새 초안 ${report.added.length}건 · 게재 보류 ${report.held.length}건 · 취재 후보 ${report.leads.length}건 · 제외 ${report.skipped.length}건 · 사진 ${report.photos.length}건 · 오류 ${report.errors.length}건`, '');
   if (report.photos.length) { L.push('### 사진을 붙인 기사'); report.photos.forEach(x => L.push(`- ${x.title} — ${x.how} (\`images/\`)`)); L.push(''); }
   if (report.added.length) { L.push('### 새 기사 초안 (병합하면 사이트에 게재)'); report.added.forEach(a => L.push(`- [${a.sec}] ${a.title} — \`content/articles/${a.id}.json\` (${a.how === 'ai' ? 'AI 초안' : a.how === 'dry-run' ? '점검만' : '원문 발췌'})`)); L.push(''); }
   if (report.held.length) { L.push('### 게재 보류 (숫자 대조 불일치, 파일에서 고친 뒤 hold 줄을 지우면 게재)'); report.held.forEach(a => L.push(`- ${a.title} — ${a.why}`)); L.push(''); }
@@ -149,13 +214,32 @@ function summary() {
     report.noImage.forEach(x => L.push(`<details><summary>${x.title} → <code>images/${x.id}-ai.jpg</code></summary>`, '', '```', x.prompt, '```', '</details>'));
     L.push('');
   }
+  if (report.leads.length) {
+    const SN = Object.fromEntries(SECTIONS.map(x => [x.id, x.name]));
+    L.push('### 취재 후보 (본문이 첨부파일에 있거나 공고성 글이라 초안 없이 모음)', '기사로 쓸 글은 Claude에게 링크를 주고 기사화를 요청하세요. 목록은 `data/leads.json`에도 쌓입니다.', '');
+    for (const src of [...new Set(report.leads.map(l => l.source))]) {
+      L.push(`**${src}**`);
+      report.leads.filter(l => l.source === src).forEach(l => L.push(`- ${l.date} [${SN[l.sec] || l.sec}] [${l.title}](${l.url})`));
+      L.push('');
+    }
+  }
+  if (report.sources.length) {
+    L.push('<details><summary>발굴처별 수집 현황</summary>', '');
+    report.sources.forEach(x => L.push(`- ${x.name}: ${x.why ? `실패 (${x.why})` : `목록 ${x.n}건 확인`}`));
+    L.push('', '자동 수집하지 않는 1순위 발굴처:', '');
+    MANUAL.forEach(([n, w]) => L.push(`- ${n}: ${w}`));
+    L.push('', '</details>', '');
+  }
   if (report.errors.length) { L.push('### 오류'); report.errors.forEach(e => L.push(`- ${e}`)); L.push(''); }
   L.push('검수 방법: 각 기사 파일과 `data/sources/`의 원문을 비교하고, 미리보기 사이트에서 화면을 확인한 뒤 병합하세요.');
   return L.join('\n');
 }
 
 try {
-  if (IMAGES_ONLY) await backfillImages(); else await main();
+  if (IMAGES_ONLY) await backfillImages(); else {
+    await main().catch(e => { report.errors.push(e.message); process.exitCode = 1; });
+    await collectOthers();
+  }
 } catch (e) {
   report.errors.push(e.message);
   process.exitCode = 1;
@@ -166,5 +250,6 @@ try {
   fs.mkdirSync(path.join(ROOT, 'out'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'out/collect-report.md'), md + '\n');
   fs.writeFileSync(path.join(ROOT, 'out/collect-count.txt'), String(report.added.length + report.held.length));
+  fs.writeFileSync(path.join(ROOT, 'out/collect-title.txt'), `뉴스 초안 ${report.added.length + report.held.length}건${report.leads.length ? `·취재 후보 ${report.leads.length}건` : ''} 자동 수집`);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, md + '\n');
 }

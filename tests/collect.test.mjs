@@ -73,3 +73,65 @@ test('그래프 숫자도 원문과 대조한다', () => {
   const a = { d: '2026-12-03 00:00', t: '', l: '', b: [], charts: [{ title: '', items: [{ label: '2026년', value: 988, text: '988억 원' }, { label: '2027년', value: 4985, text: '4,985억 원' }] }] };
   assert.deepEqual(verifyNumbers(a, '올해 988억 원에서 내년 4,895억 원으로').missing, ['4985']);
 });
+
+// ── 다른 발굴처 ──
+import { SOURCES, NOISE, parseRss, parseBoard, itemKey } from '../scripts/lib/sources.mjs';
+const S = id => SOURCES.find(s => s.id === id);
+
+test('고용노동부 RSS를 읽는다', () => {
+  const L = parseRss(fx('src-moel-notice.xml'));
+  assert.equal(L.length, 3);
+  assert.deepEqual(L[2], { title: '제3기 고용노동부 2030청년자문단 모집공고', url: 'https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200368', date: '2026-12-07', body: '제3기 고용노동부 2030청년자문단 모집공고' });
+  assert.equal(classify(L[2].title), 'youth');
+  assert.ok(NOISE.test(L[1].title), '위탁기관 모집 공고는 기사 소재가 아님');
+});
+
+test('국가데이터처 RSS의 날짜(YYYYMMDDHHmm)를 읽고 고용 통계만 고른다', () => {
+  const L = parseRss(fx('src-mods.xml'));
+  assert.deepEqual(L.map(x => x.date), ['2026-12-07', '2026-12-07']);
+  assert.equal(classify(L[0].title), null);
+  assert.equal(classify(L[1].title), 'labor');
+});
+
+test('서울시 일자리 소식은 본문까지 읽어 초안을 만든다', () => {
+  const L = parseRss(fx('src-seoul.xml'));
+  assert.equal(L[1].date, '2026-12-06');
+  assert.match(L[1].body, /6,500여 명/);
+  assert.ok(NOISE.test(L[0].title), '기관 직원 채용공고는 제외');
+  const d = excerptDraft(L[1], classify(L[1].title));
+  assert.equal(d.sec, 'support');
+  assert.match(d.l, /^서울시는 2027년 상반기/);
+  assert.ok(d.b.length >= 2);
+  assert.ok(verifyNumbers({ ...d, d: '2026-12-06 18:00' }, L[1].title + '\n' + L[1].body, { year: '2026' }).ok);
+});
+
+test('게시판 표에서 제목·날짜·주소를 읽는다 (한국노동연구원)', () => {
+  const L = parseBoard(fx('src-kli.html'), S('kli'));
+  assert.equal(L.length, 3);
+  assert.equal(L[0].date, '2026-12-05');
+  assert.match(L[0].title, /^청년농업인 영농정착/);
+  assert.ok(NOISE.test(L[1].title), '기관 기념행사는 제외');
+  assert.equal(L[0].url, 'https://www.kli.re.kr/kli/nscvrgView.es?mid=a10305000000&nPage=1&b_list=10&keyYear=&keyField=&keyWord=&nscvrg_data_sn=998');
+  assert.equal(itemKey(S('kli'), L[0].url), 'kli:/kli/nscvrgView.es?mid=a10305000000&nscvrg_data_sn=998');
+});
+
+test('스크립트 링크는 기관별 규칙으로 주소를 만든다 (한국폴리텍대학)', () => {
+  const L = parseBoard(fx('src-kopo.html'), S('kopo'));
+  assert.equal(L[1].url, 'https://www.kopo.ac.kr/board.do?menu=115&mode=view&post=773825');
+  assert.equal(classify(L[1].title), 'midlife');
+  assert.ok(NOISE.test(L[0].title) && NOISE.test(L[2].title));
+});
+
+test('목록형 게시판은 제목 칸과 화면에 보이는 날짜를 쓴다 (50플러스)', () => {
+  const L = parseBoard(fx('src-50plus.html'), S('50plus'));
+  assert.deepEqual(L[1], { title: '중장년 경력인재 지원사업 참여자 모집', url: 'https://www.50plus.or.kr/detail.do?id=75792707', date: '2026-12-04' });
+});
+
+test('수집기 전체를 저장된 원문으로 돌려 본다', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, ['scripts/collect.mjs', '--dry-run', '--fixtures', 'tests/fixtures'], { cwd: new URL('..', import.meta.url), env: { ...process.env, LOOKBACK_DAYS: '100000', ANTHROPIC_API_KEY: '', OPENAI_API_KEY: '' }, encoding: 'utf8' });
+  assert.match(out, /취재 후보 \d+건/);
+  assert.match(out, /서울 동행일자리/);
+  assert.match(out, /2030청년자문단/);
+  assert.doesNotMatch(out, /민간위탁기관/);
+});
