@@ -7,7 +7,7 @@ name: 숏폼 제작
 
 on:
   pull_request:
-    paths: ['shorts/src/**', 'scripts/shorts/**', '.github/workflows/shorts.yml']
+    paths: ['shorts/src/**', 'shorts/voice-candidates.txt', 'scripts/shorts/**', '.github/workflows/shorts.yml']
   workflow_dispatch:
     inputs:
       mode:
@@ -43,12 +43,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk ffmpeg >/dev/null
           pip install -q pillow numpy
-      - name: 목소리 목록·샘플 (수동 실행, 또는 PR에서 아직 목록이 없고 키가 있을 때)
+      - name: 목소리 목록·샘플 (수동 실행, 또는 PR에서 shorts/voice-candidates.txt의 새 후보)
         if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'voices') || github.event_name == 'pull_request'
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            if [ -z "$TYPECAST_API_KEY" ] || [ -f shorts/voices-ko.json ]; then exit 0; fi
-            python3 scripts/shorts/voices.py --samples auto
+            if [ -z "$TYPECAST_API_KEY" ]; then exit 0; fi
+            python3 scripts/shorts/voices.py --candidates
           else
             python3 scripts/shorts/voices.py --samples "${{ inputs.samples }}"
           fi

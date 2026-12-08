@@ -13,11 +13,11 @@ def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'X-API-KEY': KEY}), timeout=60) as r: return json.load(r)
 
 def tts(vid, model):
-    body = {"voice_id": vid, "text": SAMPLE, "model": model, "language": "kor", "output": {"audio_format": "mp3", "audio_tempo": 0.95}}
+    body = {"voice_id": vid, "text": SAMPLE, "model": model, "language": "kor", "output": {"audio_format": "mp3", "audio_tempo": 1.0}}
     req = urllib.request.Request('https://api.typecast.ai/v1/text-to-speech', data=json.dumps(body).encode(), headers={'X-API-KEY': KEY, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=120) as r: return r.read()
 
-ap = argparse.ArgumentParser(); ap.add_argument('--samples', default=''); ap.add_argument('--model', default='ssfm-v30'); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--samples', default=''); ap.add_argument('--candidates', action='store_true', help='shorts/voice-candidates.txt 중 샘플 없는 것만'); ap.add_argument('--model', default='ssfm-v30'); a = ap.parse_args()
 data = get(f'https://api.typecast.ai/v3/voices?model={a.model}')
 voices = data if isinstance(data, list) else data.get('voices', data.get('data', []))
 os.makedirs(os.path.join(ROOT, 'shorts'), exist_ok=True)
@@ -26,6 +26,11 @@ def txt(v): return json.dumps(v, ensure_ascii=False).lower()
 ko = [v for v in voices if any(k in txt(v) for k in ('kor', '"ko', '한국'))] or voices
 json.dump(ko, open(os.path.join(ROOT, 'shorts', 'voices-ko.json'), 'w'), ensure_ascii=False, indent=1)
 print(f'목소리 {len(voices)}개, 한국어 후보 {len(ko)}개')
+if a.candidates:
+    d = os.path.join(ROOT, 'shorts', 'samples')
+    lines = [l.split()[0] for l in open(os.path.join(ROOT, 'shorts', 'voice-candidates.txt')) if l.strip() and not l.startswith('#')]
+    a.samples = ','.join(v for v in lines if not os.path.exists(os.path.join(d, f'{v}.mp3')))
+    if not a.samples: print('새 후보 없음')
 if a.samples:
     if a.samples == 'auto':
         pref = [v for v in ko if any(k in txt(v) for k in ('news', 'announc', '아나운서', '뉴스', 'narrat', '내레이'))]
