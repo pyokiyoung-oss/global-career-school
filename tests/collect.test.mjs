@@ -49,3 +49,10 @@ test('발췌 초안은 원문 숫자만 쓴다', () => {
   assert.equal(d.ai, false);
   assert.ok(verifyNumbers({ ...d, d: '2026-12-03 00:00' }, v.title + v.body).ok);
 });
+
+test('발췌 리드는 숫자 속 점에서 끊기지 않고 소제목은 본문에서 뺀다', () => {
+  const body = '- 이행점검단, 워라밸 +4.5프로젝트 등 점검 -\n고용노동부는 12월 3일 워라밸 +4.5 프로젝트 등 성과공유회를 개최했다. 둘째 문장이다. 셋째 문장이다.\n노사정이 함께 과제 이행 점검\n이어서 우수사례를 공유했다.';
+  const d = excerptDraft({ title: '제목', body }, 'policy');
+  assert.equal(d.l, '고용노동부는 12월 3일 워라밸 +4.5 프로젝트 등 성과공유회를 개최했다. 둘째 문장이다.');
+  assert.deepEqual(d.b, ['이어서 우수사례를 공유했다.']);
+});
