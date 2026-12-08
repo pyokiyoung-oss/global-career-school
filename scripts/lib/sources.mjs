@@ -1,4 +1,4 @@
-// 고용노동부 보도자료 외 기사 발굴처 (보도계획서 1순위 17곳 중 자동 수집이 되는 곳)
+// 고용노동부 보도자료 외 기사 발굴처 (보도계획서 1순위 17곳 중 GitHub 서버에서 자동 수집이 되는 11곳)
 //  mode 'draft' : RSS에 본문이 함께 오는 곳 → 기사 초안까지 만듦
 //  mode 'lead'  : 본문이 첨부파일(HWP·PDF)에 있거나 공고성 글 → "취재 후보"로 PR에 올리고 data/leads.json에 쌓음
 // 자동 수집이 안 되는 곳(키 필요·수동)은 MANUAL에 이유와 함께 적어 둡니다.
@@ -10,7 +10,7 @@ export const SOURCES = [
   { id: 'moel-law', name: '고용노동부 입법·행정예고', credit: '고용노동부', type: 'rss', url: 'https://www.moel.go.kr/rss/lawinfo.do', mode: 'lead', sec: 'policy' },
   { id: 'keis', name: '한국고용정보원 보도자료', credit: '한국고용정보원', type: 'board', url: 'https://www.keis.or.kr/keis/ko/bbs/225/list.do', mode: 'lead', sec: 'labor' },
   { id: 'hrdk', name: '한국산업인력공단 공지사항', credit: '한국산업인력공단', type: 'board', url: 'https://www.hrdkorea.or.kr/3/1/1', mode: 'lead' },
-  { id: 'ksqa', name: '직업능력심사평가원 심사평가공고', credit: '직업능력심사평가원', type: 'board', url: 'https://www.ksqa.or.kr/?pid=HP010201', mode: 'lead', sec: 'training' },
+  // 직업능력심사평가원(https://www.ksqa.or.kr/?pid=HP010201)은 GitHub 서버에서 접속이 안 돼(2026-12-08 확인) MANUAL로 둠
   { id: 'kopo', name: '한국폴리텍대학 공지사항', credit: '한국폴리텍대학', type: 'board', url: 'https://www.kopo.ac.kr/board.do?menu=115', mode: 'lead',
     link: a => { const id = a.match(/fn_board_detail\('(\d+)'\)/)?.[1]; return id && `https://www.kopo.ac.kr/board.do?menu=115&mode=view&post=${id}`; } },
   { id: 'seoul', name: '서울시 일자리 소식', credit: '서울특별시', type: 'rss', url: 'https://news.seoul.go.kr/economy/archives/category/jobplan-news_c1/news_job-news-n1/feed', mode: 'draft', sec: 'support' },
@@ -26,13 +26,14 @@ export const MANUAL = [
   ['대한민국 정책브리핑', '정책브리핑 RSS가 중단됨. 공공데이터포털 API 키(DATA_GO_KR_KEY)를 받으면 연결'],
   ['KOSIS 국가통계포털', 'KOSIS 공유서비스 API 키가 필요해 다음 단계에서 연결'],
   ['고용행정통계', '매월 고용노동부 보도자료(「고용행정 통계로 본 노동시장 동향」)로 들어옴'],
+  ['직업능력심사평가원', 'GitHub 서버에서 접속이 막힘(해외 접속 차단으로 보임). 사람이 주 2회 심사평가공고 확인'],
   ['고용24', '목록이 스크립트로만 열려 자동 수집 불가. 사람이 주 1회 확인'],
   ['의안정보시스템', '검색 화면 방식이라 사람이 주 2회 키워드(고용, 근로, 직업훈련) 검색'],
   ['빅카인즈', '수집 대상이 아닌 이슈 점검 도구. 사람이 매일 키워드 검색'],
 ];
 
 // 기사 소재가 아닌 기관 운영 공지
-export const NOISE = /서비스\s*(일시\s*)?중단|시스템\s*(정기\s*)?점검|사칭|운영\s*시간|직원\s*채용|채용\s*공고|기간제|계약직|입찰|낙찰|용역|수탁|위탁기관|구입|배부내역|차량\s*2부제|개인정보|휴관|이전\s*안내|홈페이지\s*개편|개원\s*\d+주년|창립\s*\d+주년|봉사활동|기부|나눔\s*행사|김장/;
+export const NOISE = /서비스\s*(일시\s*)?중단|시스템\s*(정기\s*)?점검|사칭|운영\s*시간|직원\s*채용|채용\s*공고|기간제|계약직|입찰|낙찰|용역|수탁|위탁기관|구입|배부내역|차량\s*2부제|개인정보|휴관|이전\s*안내|홈페이지\s*개편|개원\s*\d+주년|창립\s*\d+주년|봉사활동|기부|나눔\s*행사|김장|공모\s*직위|직위\s*공개모집/;
 
 const clean = s => decode(String(s).replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 const ymd = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
