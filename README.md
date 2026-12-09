@@ -59,7 +59,7 @@
   "auto": true, "ai": true, "hold": false, "pin": false, "sample": false, "pr": false
 }
 ```
-`sec`: policy, training, youth, midlife, support, jobs, data, analysis, news. `pin: true`인 기사가 메인 머리기사가 됩니다. `sample: true`는 [예시] 표시, `pr: true`는 발행사 소식 표시입니다.
+`sec`: policy, training, youth, midlife, support, jobs, data, analysis, news. `pin: true`인 기사는 게재 후 24시간 동안 메인 머리기사로 고정되고(`pin: "2026-12-10 18:00"`처럼 시각을 주면 그때까지), 그 뒤에는 가장 최신 기사가 머리기사가 됩니다. `sample: true`는 [예시] 표시, `pr: true`는 발행사 소식 표시입니다.
 
 ## 로컬에서 보기
 ```
