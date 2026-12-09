@@ -175,7 +175,13 @@ function shortPage(v) {
 
 function home() {
   const news = A.filter(a => !a.pr);
-  const h = news.find(a => a.pin) || news[0];
+  // pin은 기본 24시간만 머리기사로 고정(pin: "YYYY-MM-DD HH:mm"이면 그 시각까지). 지나면 최신 기사가 머리기사
+  const pinActive = a => {
+    if (!a.pin) return false;
+    const until = typeof a.pin === 'string' ? new Date(a.pin.replace(' ', 'T') + ':00+09:00') : new Date(new Date(a.d.replace(' ', 'T') + ':00+09:00').getTime() + 24 * 3600e3);
+    return Date.now() < until.getTime();
+  };
+  const h = news.find(pinActive) || news.find(a => !a.sample) || news[0];
   const latest = news.filter(a => a !== h && !a.sample).slice(0, 6);
   const body = `<h1 class="skip">${esc(SITE.name)}</h1><div class="front"><div class="lead"><a href="${artUrl(h)}" class="hero">${heroThumb(h)}</a><a href="${artUrl(h)}"><h2 class="hl" style="font-size:clamp(28px,3.4vw,42px);line-height:1.18;margin:16px 0 10px">${esc(h.t)}</h2></a><p class="l">${esc(h.l)}</p>${mt(h)}</div>
  <div class="side"><h2>최신 기사</h2><ul class="list">${latest.map(li).join('')}</ul>${dueBox(4)}</div></div>
