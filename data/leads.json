@@ -1,5 +1,68 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200475",
+    "source": "고용노동부",
+    "title": "2027년 청년 AI 첫 일자리 경력지원 사업 설명회 개최 안내",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200475",
+    "date": "2026-12-09",
+    "sec": "youth",
+    "found": "2026-12-09"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200434",
+    "source": "고용노동부",
+    "title": "한국산업안전보건공단 임원(상임이사) 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200434",
+    "date": "2026-12-09",
+    "sec": "support",
+    "found": "2026-12-09"
+  },
+  {
+    "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261200473",
+    "source": "고용노동부",
+    "title": "단기 육아휴직 제도 안내",
+    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200473",
+    "date": "2026-12-09",
+    "sec": "policy",
+    "found": "2026-12-09"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200480",
+    "source": "고용노동부",
+    "title": "(고용노동부)4대 사회보험 민원서류 접수 등에 관한 고시 일부개정안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200480",
+    "date": "2026-12-09",
+    "sec": "policy",
+    "found": "2026-12-09"
+  },
+  {
+    "key": "kopo:/board.do?menu=115&mode=view&post=792729",
+    "source": "한국폴리텍대학",
+    "title": "한국폴리텍대학 재학생 영상 공모전 결과 발표",
+    "url": "https://www.kopo.ac.kr/board.do?menu=115&mode=view&post=792729",
+    "date": "2026-12-09",
+    "sec": "training",
+    "found": "2026-12-09"
+  },
+  {
+    "key": "kli:/kli/nscvrgView.es?mid=a10305000000&nscvrg_data_sn=1000",
+    "source": "한국노동연구원",
+    "title": "KLI Insight ｢2026년 노동시장 평가와 2027년 노동시장 전망｣ 발간",
+    "url": "https://www.kli.re.kr/kli/nscvrgView.es?mid=a10305000000&nPage=1&b_list=10&keyYear=&keyField=&keyWord=&nscvrg_data_sn=1000",
+    "date": "2026-12-09",
+    "sec": "policy",
+    "found": "2026-12-09"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148977583&call_from=openData",
+    "source": "대한민국 정책브리핑·농림축산식품부",
+    "title": "내년 공공임대 농지 6220ha 매입…청년·후계농 7500명에 공급",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977583&call_from=openData",
+    "date": "2026-12-09",
+    "sec": "youth",
+    "found": "2026-12-09"
+  },
+  {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200412",
     "source": "고용노동부",
     "title": "고용보험료의 지원 대상 및 지원 수준 등에 관한 고시 일부개정안 행정예고",
@@ -7,6 +70,15 @@
     "date": "2026-12-08",
     "sec": "policy",
     "found": "2026-12-08"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200422",
+    "source": "고용노동부",
+    "title": "2027년도 「청년일자리도약장려금 사업」 민간위탁 운영기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200422",
+    "date": "2026-12-08",
+    "sec": "youth",
+    "found": "2026-12-09"
   },
   {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200374",

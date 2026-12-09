@@ -99,6 +99,21 @@
       "date": "2026-12-08",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20378": {
+      "date": "2026-12-09",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20379": {
+      "date": "2026-12-09",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20380": {
+      "date": "2026-12-09",
+      "status": "drafted",
+      "how": "excerpt"
     }
   },
   "seen": {
@@ -280,6 +295,94 @@
     },
     "korea:/news/policyNewsView.do?newsId=148977391&call_from=openData": {
       "date": "2026-12-07",
+      "status": "skipped"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200475": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200444": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200434": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200422": {
+      "date": "2026-12-08",
+      "status": "lead"
+    },
+    "moel-policy:/policy/policydata/view.do?bbs_seq=20261200473": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200480": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "kopo:/board.do?menu=115&mode=view&post=792729": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "mods:/board.es?mid=a10301150000&act=view&bid=246&list_no=448207": {
+      "date": "2026-12-03",
+      "status": "skipped"
+    },
+    "mods:/board.es?mid=a10301150000&act=view&bid=246&list_no=448245": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "mods:/board.es?mid=a10301060900&act=view&bid=208&list_no=448236": {
+      "date": "2026-12-07",
+      "status": "skipped"
+    },
+    "kli:/kli/nscvrgView.es?mid=a10305000000&nscvrg_data_sn=1000": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977576&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977583&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "lead"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977582&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977574&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977570&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977468&call_from=openData": {
+      "date": "2026-12-08",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977490&call_from=openData": {
+      "date": "2026-12-08",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977569&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977586&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977502&call_from=openData": {
+      "date": "2026-12-08",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977491&call_from=openData": {
+      "date": "2026-12-08",
       "status": "skipped"
     }
   }
