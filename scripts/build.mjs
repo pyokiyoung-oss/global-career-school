@@ -64,7 +64,7 @@ function dueList() {
 }
 
 const spark = '<svg class="sp" viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff6a4a"><circle cx="70" cy="30" r="5"/><circle cx="52" cy="18" r="2.6"/><circle cx="84" cy="50" r="3"/><circle cx="88" cy="16" r="2"/><circle cx="60" cy="46" r="1.8"/></g><g stroke="#ff6a4a" stroke-width="2" stroke-linecap="round"><path d="M70 14v6M70 40v6M54 30h6M80 30h6"/></g></svg>';
-const photo = (a, sm) => `<div class="thumb ph${sm ? ' sm' : ''}"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.t)}" loading="lazy" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}</div>`;
+const photo = (a, sm) => `<div class="thumb ph${sm ? ' sm' : ''}${a.img.poster ? ' top' : ''}"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.t)}" loading="lazy" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}</div>`;
 const thumb = (a, sm) => a.img ? photo(a, sm) : `<div class="thumb${sm ? ' sm' : ''}">${spark}<span class="k">[${esc(a.k)}]</span><span class="t">${esc(a.t)}</span><span class="b"><span>${SITE.name}</span><span>${esc(sec(a.sec).desk)} · ${day(a.d)}</span></span></div>`;
 const mt = a => `<span class="meta">${esc(sec(a.sec).desk)} · <span class="d">${day(a.d)}</span></span>`;
 const ttl = a => `<span class="tag">[${esc(a.k)}]</span> ${esc(a.t)}${a.sample ? ' <span class="closed">예시</span>' : ''}${a.closed ? '<span class="closed">마감</span>' : ''}`;
@@ -217,7 +217,7 @@ function newsLd(a) {
 function figure(a) {
   if (!a.img) return '';
   const cap = [a.img.caption, a.img.ai ? 'AI 생성 이미지 · 실제 장면이 아닌 기사 내용을 표현한 그림입니다' : a.img.credit ? `사진: ${a.img.credit}` : ''].filter(Boolean).map(esc).join(' · ');
-  return `<figure class="fig"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.img.caption || a.t)}" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  return `<figure class="fig${a.img.poster ? ' poster' : ''}"><img src="${esc(a.img.src)}" alt="${esc(a.img.alt || a.img.caption || a.t)}" decoding="async">${a.img.ai ? '<span class="aitag">AI 생성 이미지</span>' : ''}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 }
 
 const slot = () => `<div class="slot"><div><small>잡플레어 서비스 안내</small><b>내 상황에 맞는 지원사업, 1:1로 찾아 드립니다</b></div><a class="btn" href="${secUrl('news')}">알아보기</a></div>`;
