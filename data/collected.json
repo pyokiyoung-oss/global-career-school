@@ -384,6 +384,26 @@
     "korea:/news/policyNewsView.do?newsId=148977491&call_from=openData": {
       "date": "2026-12-08",
       "status": "skipped"
+    },
+    "kopo:/board.do?menu=115&mode=view&post=792801": {
+      "date": "2026-12-04",
+      "status": "noise"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977603&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977588&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977584&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977599&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
     }
   }
 }
