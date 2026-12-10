@@ -132,24 +132,25 @@ def r_hook(d,p,sc):
         x=60+i*(cw+30); yy=y+40; k=ease((p-0.08-i*0.18)/0.25)
         d.rectangle([x,yy,x+cw,yy+380],fill=SOFT); d.rectangle([x,yy,x+cw,yy+10],fill=FL if c["neg"] else BLUE)
         d.text((x+30,yy+40),c["label"],font=F(SAN,38),fill=SUB)
-        val=c["val"]*k; s=("+" if val>0 else "−" if val<0 else "")+f"{abs(val):.1f}"
-        d.text((x+30,yy+110),s,font=F(SER,130),fill=FL if c["neg"] else BLUE)
-        d.text((x+30,yy+290),"만 명 (전년 동월 대비)",font=F(SANR,32),fill=SUB)
+        val=c["val"]*k; sg=("+" if val>0 else "−" if val<0 else "") if c.get("sign",True) else ""
+        s=sg+f"{abs(val):.1f}"
+        d.text((x+30,yy+110),s,font=F(SER,130 if len(s)<=5 else 110),fill=FL if c["neg"] else BLUE)
+        d.text((x+30,yy+290),c.get("sub","만 명 (전년 동월 대비)"),font=F(SANR,32),fill=SUB)
 
 def r_big(d,p,sc):
     y=headline(d,420,sc["head"],78)
     k=ease(p/0.3); v=sc["big"]*k
-    d.text((60,y-10),f"{v:.1f}%",font=F(SER,180),fill=FL)
+    d.text((60,y-10),f"{v:.1f}"+sc.get("suffix","%"),font=F(SER,180),fill=FL)
     d.text((60,y+220),sc["bigsub"],font=F(SAN,40),fill=INK)
     # bars
-    bars=sc["bars"]; base=y+530; mx=50; bw=200; gap=(W-120-3*bw)//2
+    bars=sc.get("bars",[]); base=y+530; mx=50; bw=200; gap=(W-120-3*bw)//2
     for i,(lab,val) in enumerate(bars):
         kk=ease((p-0.25-i*0.08)/0.3); hgt=(val-35)/(mx-35)*200*kk
         x=60+i*(bw+gap); col=FL if i==len(bars)-1 else (180,172,160)
         d.rectangle([x,base-hgt,x+bw,base],fill=col)
         if kk>0.9: ctxt=f"{val}%"; d.text((x+(bw-tw(d,ctxt,F(SAN,40)))/2,base-hgt-58),ctxt,font=F(SAN,40),fill=INK)
         d.text((x+(bw-tw(d,lab,F(SANR,32)))/2,base+14),lab,font=F(SANR,32),fill=SUB)
-    d.line([60,base,W-60,base],fill=INK,width=3)
+    if bars: d.line([60,base,W-60,base],fill=INK,width=3)
 
 def r_div(d,p,sc):
     y=headline(d,420,sc["head"],74)+30
