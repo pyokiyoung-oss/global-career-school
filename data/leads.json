@@ -1,5 +1,14 @@
 [
   {
+    "key": "korea:/news/policyNewsView.do?newsId=148977666&call_from=openData",
+    "source": "대한민국 정책브리핑",
+    "title": "군 복무경력 증명부터 취업 서류까지…'정부24'서 발급 시작",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977666&call_from=openData",
+    "date": "2026-12-10",
+    "sec": "policy",
+    "found": "2026-12-10"
+  },
+  {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200475",
     "source": "고용노동부",
     "title": "2027년 청년 AI 첫 일자리 경력지원 사업 설명회 개최 안내",

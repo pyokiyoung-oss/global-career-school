@@ -114,6 +114,51 @@
       "date": "2026-12-09",
       "status": "drafted",
       "how": "excerpt"
+    },
+    "20382": {
+      "date": "2026-12-10",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20383": {
+      "date": "2026-12-10",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20384": {
+      "date": "2026-12-10",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20385": {
+      "date": "2026-12-10",
+      "status": "drafted",
+      "how": "excerpt"
+    },
+    "20386": {
+      "date": "2026-12-10",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20387": {
+      "date": "2026-12-10",
+      "status": "drafted",
+      "how": "excerpt"
+    },
+    "20388": {
+      "date": "2026-12-10",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20389": {
+      "date": "2026-12-10",
+      "status": "drafted",
+      "how": "excerpt"
+    },
+    "20390": {
+      "date": "2026-12-10",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     }
   },
   "seen": {
@@ -383,6 +428,86 @@
     },
     "korea:/news/policyNewsView.do?newsId=148977491&call_from=openData": {
       "date": "2026-12-08",
+      "status": "skipped"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200505": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "kopo:/board.do?menu=115&mode=view&post=792801": {
+      "date": "2026-12-04",
+      "status": "noise"
+    },
+    "mods:/board.es?mid=a10301020600&act=view&bid=207&list_no=448251": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977694&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977693&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977682&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977683&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977663&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977655&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977647&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977603&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977588&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977584&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977713&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977701&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977678&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977666&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "lead"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977599&call_from=openData": {
+      "date": "2026-12-09",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977695&call_from=openData": {
+      "date": "2026-12-10",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977696&call_from=openData": {
+      "date": "2026-12-10",
       "status": "skipped"
     }
   }
