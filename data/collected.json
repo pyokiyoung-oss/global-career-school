@@ -583,6 +583,26 @@
     "korea:/news/policyNewsView.do?newsId=148977766&call_from=openData": {
       "date": "2026-12-11",
       "status": "skipped"
+    },
+    "moel-policy:/policy/policydata/view.do?bbs_seq=20261200578": {
+      "date": "2026-12-11",
+      "status": "skipped"
+    },
+    "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200581": {
+      "date": "2026-12-11",
+      "status": "lead"
+    },
+    "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200580": {
+      "date": "2026-12-11",
+      "status": "lead"
+    },
+    "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200579": {
+      "date": "2026-12-11",
+      "status": "lead"
+    },
+    "korea:/news/policyNewsView.do?newsId=148977826&call_from=openData": {
+      "date": "2026-12-11",
+      "status": "skipped"
     }
   }
 }
