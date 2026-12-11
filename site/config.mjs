@@ -23,3 +23,25 @@ export const SECTIONS = [
 
 // 메인 화면의 섹션 블록 순서
 export const HOME_BLOCKS = ['youth', 'policy', 'training', 'analysis', 'support', 'labor', 'midlife'];
+
+// 사이트 하단·소개 페이지의 발행 정보. 등록증이 나오면 regNo, regDate를 채웁니다(비면 [등록 후 기재] 표시).
+export const PUB = {
+  title: '잡플레어뉴스',                 // 제호
+  company: '㈜비즈라인코리아',            // 발행소
+  address: '서울특별시 구로구 구로중앙로 207, 2층 230호',
+  publisher: '김직수',                   // 발행인
+  editor: '김직수',                      // 편집인
+  regNo: '',                             // 등록번호 (예: '서울 아00000')
+  regDate: '',                           // 등록일
+};
+
+// 청소년보호정책(/youth-policy/)과 사이트 하단의 청소년보호책임자 표시.
+// 빈 칸은 화면에 "[미정]" 표시로 강조됩니다. 정해지면 여기만 채우면 됩니다.
+export const YOUTH = {
+  company: '주식회사 비즈라인코리아',
+  name: '',        // 청소년보호책임자 성명
+  title: '',       // 직책
+  phone: '',       // 전화번호
+  email: '',       // 이메일
+  effective: '',   // 시행일 (예: '2027년 1월 12일')
+};

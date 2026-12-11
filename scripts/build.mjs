@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SECTIONS, HOME_BLOCKS } from '../site/config.mjs';
+import { SITE, SECTIONS, HOME_BLOCKS, YOUTH, PUB } from '../site/config.mjs';
 import { findLocalImage } from './lib/images.mjs';
 import { renderCharts } from './lib/chart.mjs';
 
@@ -71,6 +71,12 @@ const ttl = a => `<span class="tag">[${esc(a.k)}]</span> ${esc(a.t)}${a.sample ?
 const li = a => `<li><a href="${artUrl(a)}"><span class="hl">${ttl(a)}</span></a>${mt(a)}</li>`;
 const dueBox = (n = 4) => { const L = dueList().slice(0, n); return `<div class="due"><h2>다가오는 마감</h2><ul class="list">${L.map(d => `<li><span class="dd">${d.dd}</span><span>${d.url ? `<a href="${esc(d.url)}">${esc(d.title)}</a>` : esc(d.title)} <span class="meta d">${d.md}</span></span></li>`).join('') || '<li><span></span><span class="meta">이번 주 마감 일정이 없습니다.</span></li>'}</ul></div>`; };
 
+// 청소년보호책임자 칸이 비어 있으면 눈에 띄는 [미정] 표시
+const yv = (v, label) => v ? esc(v) : `<mark class="todo">[${label} 미정]</mark>`;
+const rv = v => v ? esc(v) : '<mark class="todo">[등록 후 기재]</mark>';
+const people = () => PUB.publisher === PUB.editor ? `발행인·편집인 ${esc(PUB.publisher)}` : `발행인 ${esc(PUB.publisher)} · 편집인 ${esc(PUB.editor)}`;
+const pubLine = () => `${esc(PUB.title)} · 발행소 ${esc(PUB.company)} · ${esc(PUB.address)} · ${people()} · 청소년보호책임자 ${yv(YOUTH.name, '성명')} · 등록번호 ${rv(PUB.regNo)} · 등록일 ${rv(PUB.regDate)}`;
+
 const LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c2 9 11 12 11 23a11 11 0 0 1-22 0c0-6 4-9 5-14 2 4 4 5 6 6-1-6-2-10 0-15z" fill="var(--fl)"/><path d="M24 26c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 3-5 5-10z" fill="var(--bg)"/><g stroke="var(--fl)" stroke-width="2.4" stroke-linecap="round"><path d="M40 10l4-4M42 20h5M6 14L2 10"/></g></svg>';
 
 // ---------- 공통 레이아웃 ----------
@@ -115,9 +121,9 @@ ${SITE.betaNotice ? `<div class="proto"><div class="wrap"><b>베타</b><span>${e
 ${body}
 </main>
 <footer><div class="wrap g">
-  <div><b>${esc(SITE.name)} (가칭)</b>발행·편집: ${esc(SITE.publisher)} · 인터넷신문 등록번호: 등록 예정<br>자동 수집 기사는 공공기관 보도자료·공고 원문을 근거로 작성하고 편집부 검수 후 게재합니다.<br>ⓒ ${esc(SITE.publisher)}. 기사에 인용한 공공저작물의 권리는 각 기관에 있습니다.</div>
+  <div><b>${esc(PUB.title)}</b>${pubLine()}<br>자동 수집 기사는 공공기관 보도자료·공고 원문을 근거로 작성하고 편집부 검수 후 게재합니다.<br>청소년보호책임자 연락처: ${yv(YOUTH.phone, '전화')} · ${yv(YOUTH.email, '이메일')} · <a class="in" href="/youth-policy/">청소년보호정책</a><br>ⓒ ${esc(PUB.company)}. 기사에 인용한 공공저작물의 권리는 각 기관에 있습니다.</div>
   <div><b>섹션</b>${SECTIONS.map(s => `<a href="${secUrl(s.id)}">${esc(s.name)}</a>`).join('')}</div>
-  <div><b>안내</b><a href="/shorts/">숏폼 브리핑</a><a href="/about/">소개·편집원칙</a><a href="/about/#ai">AI 활용 원칙</a><a href="/about/#correction">정정 원칙</a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">사이트맵</a></div>
+  <div><b>안내</b><a href="/shorts/">숏폼 브리핑</a><a href="/about/">소개·편집원칙</a><a href="/about/#ai">AI 활용 원칙</a><a href="/about/#correction">정정 원칙</a><a href="/youth-policy/"><b class="in">청소년보호정책</b></a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">사이트맵</a></div>
 </div></footer>
 </body>
 </html>
@@ -266,8 +272,22 @@ function about() {
  <h2>취재 원칙</h2><ul><li>고용노동부·국가데이터처 보도자료, 공공데이터포털, 기업마당, 고용24 등 공공 원문만 자동 기사의 소스로 씁니다.</li><li>민간 채용 사이트의 공고를 수집하거나 다른 언론의 기사를 바꿔 쓰지 않습니다.</li><li>모든 기사 하단에 원문 링크를 붙입니다.</li></ul>
  <h2 id="ai">AI 활용 원칙</h2><ul><li>마감일, 인원, 금액, 자격 같은 숫자와 날짜는 원문에 있는 그대로만 씁니다.</li><li>AI는 제목, 요약 리드, 해설 단락 초안만 작성하고, 편집부가 사실을 대조해 승인한 뒤 게재합니다.</li><li>본문 숫자가 원문과 다르면 자동으로 게재가 보류됩니다.</li><li>AI를 활용한 기사에는 하단에 그 사실을 표시합니다.</li></ul>
  <h2 id="correction">정정 원칙</h2><p>사실 오류를 확인하면 기사를 지우지 않고 바로잡은 뒤, 수정 시각과 정정 내용을 기사에 남깁니다. 마감된 공고 기사는 삭제하지 않고 "마감" 표시를 붙여 보존합니다.</p>
- <h2>발행 정보</h2><p>발행·편집: ${esc(SITE.publisher)} · 인터넷신문 등록번호: 등록 예정 · 사이트 주소: ${esc(SITE.url.replace(/^https?:\/\//, ''))} (임시)</p></div>`;
+ <h2>발행 정보</h2><p>${pubLine()} · 사이트 주소: ${esc(SITE.url.replace(/^https?:\/\//, ''))} (임시)</p></div>`;
   return layout({ title: '소개·편집원칙', desc: `${SITE.name}의 취재 원칙, AI 활용 원칙, 정정 원칙`, canonical: '/about/', cur: 'about', body });
+}
+
+function youthPolicy() {
+  const co = esc(YOUTH.company);
+  const body = `<div class="crumb"><a href="/">홈</a> › 청소년보호정책</div><div class="sechead"><h1>청소년보호정책</h1><p>${co}가 운영하는 ${esc(SITE.name)}(이하 "회사")는 청소년이 유해한 정보로부터 보호받고 건전한 인격체로 성장할 수 있도록 「청소년 보호법」 및 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」에 따라 다음과 같이 청소년보호정책을 시행합니다.</p></div>
+ <div class="prose">
+ <h2>1. 유해정보에 대한 청소년 접근 제한 및 관리</h2><p>회사는 청소년에게 유해한 음란·폭력·사행성 정보 등이 게재되지 않도록 관리하며, 청소년유해매체물로 판단되는 정보는 게재하지 않거나 청소년의 접근을 제한합니다.</p>
+ <h2>2. 유해정보 게재 방지</h2><p>${esc(SITE.name)}는 이용자 게시판과 댓글 기능을 운영하지 않으며, 모든 기사와 콘텐츠는 편집 책임자의 검토를 거쳐 게재합니다. 게재된 콘텐츠 중 청소년에게 유해한 내용이 확인되면 즉시 수정하거나 삭제합니다.</p>
+ <h2>3. 광고 관리</h2><p>회사는 청소년에게 유해한 내용의 광고를 게재하지 않으며, 제휴 광고에 대해서도 같은 기준을 적용합니다.</p>
+ <h2>4. 내부 교육 및 관리</h2><p>기사 작성 및 편집 담당자에게 청소년 보호 관련 법령과 기준을 안내하여 유해정보가 게재되지 않도록 합니다.</p>
+ <h2>5. 신고 및 상담</h2><p>청소년 유해정보를 발견하시거나 피해를 입으신 경우 아래 청소년보호책임자에게 연락해 주시면 신속히 조치하겠습니다.</p>
+ <h2 id="officer">6. 청소년보호책임자</h2><div class="tbl"><table><tbody><tr><th>성명</th><td>${yv(YOUTH.name, '성명')}</td></tr><tr><th>직책</th><td>${yv(YOUTH.title, '직책')}</td></tr><tr><th>전화</th><td>${yv(YOUTH.phone, '전화번호')}</td></tr><tr><th>이메일</th><td>${YOUTH.email ? `<a href="mailto:${esc(YOUTH.email)}" style="text-decoration:underline">${esc(YOUTH.email)}</a>` : yv('', '이메일')}</td></tr></tbody></table></div>
+ <h2>7. 시행일</h2><p>본 정책은 ${yv(YOUTH.effective, '시행일')}부터 시행합니다.</p></div>`;
+  return layout({ title: '청소년보호정책', desc: `${SITE.name} 청소년보호정책과 청소년보호책임자 안내`, canonical: '/youth-policy/', cur: 'youth', body });
 }
 
 function notFound() {
@@ -281,7 +301,7 @@ function rss() {
 }
 function sitemap() {
   const u = (loc, mod) => `<url><loc>${SITE.url}${loc}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u('/', A[0] && iso(A[0].up || A[0].d)), ...SECTIONS.map(s => u(secUrl(s.id))), u('/about/'), ...(V.length ? [u('/shorts/', iso(V[0].d))] : []), ...V.map(v => u(shortUrl(v), iso(v.d))), ...A.map(a => u(artUrl(a), iso(a.up || a.d)))].join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u('/', A[0] && iso(A[0].up || A[0].d)), ...SECTIONS.map(s => u(secUrl(s.id))), u('/about/'), u('/youth-policy/'), ...(V.length ? [u('/shorts/', iso(V[0].d))] : []), ...V.map(v => u(shortUrl(v), iso(v.d))), ...A.map(a => u(artUrl(a), iso(a.up || a.d)))].join('\n')}\n</urlset>\n`;
 }
 
 // ---------- 쓰기 ----------
@@ -296,6 +316,7 @@ write('index.html', home());
 for (const s of SECTIONS) write(`section/${s.id}/index.html`, list(s.id));
 for (const a of A) write(`article/${a.id}/index.html`, art(a));
 write('about/index.html', about());
+write('youth-policy/index.html', youthPolicy());
 write('shorts/index.html', shortsList());
 for (const v of V) write(`shorts/${v.id}/index.html`, shortPage(v));
 write('404.html', notFound());
