@@ -23,3 +23,14 @@ export const SECTIONS = [
 
 // 메인 화면의 섹션 블록 순서
 export const HOME_BLOCKS = ['youth', 'policy', 'training', 'analysis', 'support', 'labor', 'midlife'];
+
+// 청소년보호정책(/youth-policy/)과 사이트 하단의 청소년보호책임자 표시.
+// 빈 칸은 화면에 "[미정]" 표시로 강조됩니다. 정해지면 여기만 채우면 됩니다.
+export const YOUTH = {
+  company: '주식회사 비즈라인코리아',
+  name: '',        // 청소년보호책임자 성명
+  title: '',       // 직책
+  phone: '',       // 전화번호
+  email: '',       // 이메일
+  effective: '',   // 시행일 (예: '2027년 1월 12일')
+};

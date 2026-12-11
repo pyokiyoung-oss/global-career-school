@@ -185,3 +185,7 @@ footer a:hover{color:var(--ink)}
 .vnav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px}
 @media(max-width:900px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.vpage{grid-template-columns:minmax(0,1fr)}.vpage .vplay{max-width:360px;margin:0 auto}}
 @media(max-width:600px){.vlatest{grid-template-columns:minmax(0,1fr)}.vlatest .vplay{max-width:320px;margin:0 auto}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 청소년보호책임자 등 아직 정하지 않은 값 */
+mark.todo{background:#ffe34d;color:#15130f;font-weight:700;padding:0 4px}
+footer a.in{display:inline;padding:0;text-decoration:underline;color:var(--ink)}
+footer a b.in{display:inline;margin:0;font-size:inherit}
