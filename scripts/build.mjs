@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SECTIONS, HOME_BLOCKS, YOUTH } from '../site/config.mjs';
+import { SITE, SECTIONS, HOME_BLOCKS, YOUTH, PUB } from '../site/config.mjs';
 import { findLocalImage } from './lib/images.mjs';
 import { renderCharts } from './lib/chart.mjs';
 
@@ -73,6 +73,9 @@ const dueBox = (n = 4) => { const L = dueList().slice(0, n); return `<div class=
 
 // 청소년보호책임자 칸이 비어 있으면 눈에 띄는 [미정] 표시
 const yv = (v, label) => v ? esc(v) : `<mark class="todo">[${label} 미정]</mark>`;
+const rv = v => v ? esc(v) : '<mark class="todo">[등록 후 기재]</mark>';
+const people = () => PUB.publisher === PUB.editor ? `발행인·편집인 ${esc(PUB.publisher)}` : `발행인 ${esc(PUB.publisher)} · 편집인 ${esc(PUB.editor)}`;
+const pubLine = () => `${esc(PUB.title)} · 발행소 ${esc(PUB.company)} · ${esc(PUB.address)} · ${people()} · 청소년보호책임자 ${yv(YOUTH.name, '성명')} · 등록번호 ${rv(PUB.regNo)} · 등록일 ${rv(PUB.regDate)}`;
 
 const LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c2 9 11 12 11 23a11 11 0 0 1-22 0c0-6 4-9 5-14 2 4 4 5 6 6-1-6-2-10 0-15z" fill="var(--fl)"/><path d="M24 26c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 3-5 5-10z" fill="var(--bg)"/><g stroke="var(--fl)" stroke-width="2.4" stroke-linecap="round"><path d="M40 10l4-4M42 20h5M6 14L2 10"/></g></svg>';
 
@@ -118,7 +121,7 @@ ${SITE.betaNotice ? `<div class="proto"><div class="wrap"><b>베타</b><span>${e
 ${body}
 </main>
 <footer><div class="wrap g">
-  <div><b>${esc(SITE.name)} (가칭)</b>발행·편집: ${esc(SITE.publisher)} · 인터넷신문 등록번호: 등록 예정<br>자동 수집 기사는 공공기관 보도자료·공고 원문을 근거로 작성하고 편집부 검수 후 게재합니다.<br>청소년보호책임자: ${yv(YOUTH.name, '성명')}${YOUTH.title ? ` (${esc(YOUTH.title)})` : ''} · ${yv(YOUTH.phone, '전화')} · ${yv(YOUTH.email, '이메일')} · <a class="in" href="/youth-policy/">청소년보호정책</a><br>ⓒ ${esc(SITE.publisher)}. 기사에 인용한 공공저작물의 권리는 각 기관에 있습니다.</div>
+  <div><b>${esc(PUB.title)}</b>${pubLine()}<br>자동 수집 기사는 공공기관 보도자료·공고 원문을 근거로 작성하고 편집부 검수 후 게재합니다.<br>청소년보호책임자 연락처: ${yv(YOUTH.phone, '전화')} · ${yv(YOUTH.email, '이메일')} · <a class="in" href="/youth-policy/">청소년보호정책</a><br>ⓒ ${esc(PUB.company)}. 기사에 인용한 공공저작물의 권리는 각 기관에 있습니다.</div>
   <div><b>섹션</b>${SECTIONS.map(s => `<a href="${secUrl(s.id)}">${esc(s.name)}</a>`).join('')}</div>
   <div><b>안내</b><a href="/shorts/">숏폼 브리핑</a><a href="/about/">소개·편집원칙</a><a href="/about/#ai">AI 활용 원칙</a><a href="/about/#correction">정정 원칙</a><a href="/youth-policy/"><b class="in">청소년보호정책</b></a><a href="/rss.xml">RSS</a><a href="/sitemap.xml">사이트맵</a></div>
 </div></footer>
@@ -269,7 +272,7 @@ function about() {
  <h2>취재 원칙</h2><ul><li>고용노동부·국가데이터처 보도자료, 공공데이터포털, 기업마당, 고용24 등 공공 원문만 자동 기사의 소스로 씁니다.</li><li>민간 채용 사이트의 공고를 수집하거나 다른 언론의 기사를 바꿔 쓰지 않습니다.</li><li>모든 기사 하단에 원문 링크를 붙입니다.</li></ul>
  <h2 id="ai">AI 활용 원칙</h2><ul><li>마감일, 인원, 금액, 자격 같은 숫자와 날짜는 원문에 있는 그대로만 씁니다.</li><li>AI는 제목, 요약 리드, 해설 단락 초안만 작성하고, 편집부가 사실을 대조해 승인한 뒤 게재합니다.</li><li>본문 숫자가 원문과 다르면 자동으로 게재가 보류됩니다.</li><li>AI를 활용한 기사에는 하단에 그 사실을 표시합니다.</li></ul>
  <h2 id="correction">정정 원칙</h2><p>사실 오류를 확인하면 기사를 지우지 않고 바로잡은 뒤, 수정 시각과 정정 내용을 기사에 남깁니다. 마감된 공고 기사는 삭제하지 않고 "마감" 표시를 붙여 보존합니다.</p>
- <h2>발행 정보</h2><p>발행·편집: ${esc(SITE.publisher)} · 인터넷신문 등록번호: 등록 예정 · 사이트 주소: ${esc(SITE.url.replace(/^https?:\/\//, ''))} (임시)</p></div>`;
+ <h2>발행 정보</h2><p>${pubLine()} · 사이트 주소: ${esc(SITE.url.replace(/^https?:\/\//, ''))} (임시)</p></div>`;
   return layout({ title: '소개·편집원칙', desc: `${SITE.name}의 취재 원칙, AI 활용 원칙, 정정 원칙`, canonical: '/about/', cur: 'about', body });
 }
 
