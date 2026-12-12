@@ -1,5 +1,50 @@
 [
   {
+    "key": "korea:/news/policyNewsView.do?newsId=148977643&call_from=openData",
+    "source": "대한민국 정책브리핑",
+    "title": "일자리·금융·주거 더 두텁게…강력해진 2027년 민생 예산",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977643&call_from=openData",
+    "date": "2026-12-11",
+    "sec": "policy",
+    "found": "2026-12-11"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148977801&call_from=openData",
+    "source": "대한민국 정책브리핑·국무조정실",
+    "title": "둘째 출산 가구, 비수도권 특공 기회 확대…청년적금·학자금도 개선",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977801&call_from=openData",
+    "date": "2026-12-11",
+    "sec": "youth",
+    "found": "2026-12-11"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200581",
+    "source": "고용노동부",
+    "title": "현장실무인재 양성을 위한 직업능력개발훈련 운영규정 일부개정안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200581",
+    "date": "2026-12-11",
+    "sec": "training",
+    "found": "2026-12-12"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200580",
+    "source": "고용노동부",
+    "title": "지정직업훈련시설의 인력, 시설·장비 요건 등에 관한 규정 일부개정안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200580",
+    "date": "2026-12-11",
+    "sec": "training",
+    "found": "2026-12-12"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200579",
+    "source": "고용노동부",
+    "title": "국민내일배움카드 운영규정 일부개정안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200579",
+    "date": "2026-12-11",
+    "sec": "training",
+    "found": "2026-12-12"
+  },
+  {
     "key": "korea:/news/policyNewsView.do?newsId=148977666&call_from=openData",
     "source": "대한민국 정책브리핑",
     "title": "군 복무경력 증명부터 취업 서류까지…'정부24'서 발급 시작",
@@ -70,6 +115,15 @@
     "date": "2026-12-09",
     "sec": "youth",
     "found": "2026-12-09"
+  },
+  {
+    "key": "mods:/board.es?mid=a10301030500&act=view&bid=11113&list_no=448246",
+    "source": "국가데이터처",
+    "title": "2025년 일자리행정통계 결과",
+    "url": "https://mods.go.kr/board.es?mid=a10301030500&act=view&bid=11113&list_no=448246",
+    "date": "2026-12-09",
+    "sec": "policy",
+    "found": "2026-12-11"
   },
   {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200412",
