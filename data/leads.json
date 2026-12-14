@@ -1,5 +1,23 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200601",
+    "source": "고용노동부",
+    "title": "2027년 청년 플레이그라운드 운영기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200601",
+    "date": "2026-12-14",
+    "sec": "youth",
+    "found": "2026-12-14"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200629",
+    "source": "고용노동부",
+    "title": "2027년 청년지원센터 또래지원단 운영기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200629",
+    "date": "2026-12-14",
+    "sec": "youth",
+    "found": "2026-12-15"
+  },
+  {
     "key": "korea:/news/policyNewsView.do?newsId=148977643&call_from=openData",
     "source": "대한민국 정책브리핑",
     "title": "일자리·금융·주거 더 두텁게…강력해진 2027년 민생 예산",
