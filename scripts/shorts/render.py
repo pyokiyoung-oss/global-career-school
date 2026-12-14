@@ -133,14 +133,14 @@ def r_hook(d,p,sc):
         d.rectangle([x,yy,x+cw,yy+380],fill=SOFT); d.rectangle([x,yy,x+cw,yy+10],fill=FL if c["neg"] else BLUE)
         d.text((x+30,yy+40),c["label"],font=F(SAN,38),fill=SUB)
         val=c["val"]*k; sg=("+" if val>0 else "−" if val<0 else "") if c.get("sign",True) else ""
-        s=sg+f"{abs(val):.1f}"
+        s=sg+f"{abs(val):.{c.get('dec',1)}f}"
         d.text((x+30,yy+110),s,font=F(SER,130 if len(s)<=5 else 110),fill=FL if c["neg"] else BLUE)
         d.text((x+30,yy+290),c.get("sub","만 명 (전년 동월 대비)"),font=F(SANR,32),fill=SUB)
 
 def r_big(d,p,sc):
     y=headline(d,420,sc["head"],78)
     k=ease(p/0.3); v=sc["big"]*k
-    d.text((60,y-10),f"{v:.1f}"+sc.get("suffix","%"),font=F(SER,180),fill=FL)
+    d.text((60,y-10),f"{v:.{sc.get('dec',1)}f}"+sc.get("suffix","%"),font=F(SER,180),fill=FL)
     d.text((60,y+220),sc["bigsub"],font=F(SAN,40),fill=INK)
     # bars
     bars=sc.get("bars",[]); base=y+530; mx=50; bw=200; gap=(W-120-3*bw)//2
@@ -177,10 +177,10 @@ def r_quote(d,p,sc):
     for i,item in enumerate(sc["items"]):
         k=ease((p-0.15-i*0.15)/0.25)
         if k<=0: continue
-        yy=y+200+i*150; x=60+int((1-k)*80)
+        yy=y+190+i*130; x=60+int((1-k)*80)
         d.rectangle([x,yy,x+12,yy+100],fill=FL)
         d.text((x+40,yy+12),item,font=F(SER,64),fill=INK)
-    d.text((60,y+200+len(sc["items"])*150+30),sc["attr"],font=F(SANR,34),fill=SUB)
+    d.text((60,y+190+len(sc["items"])*130+20),sc["attr"],font=F(SANR,34),fill=SUB)
 
 def r_end(d,p,sc):
     ctext(d,560,"더 자세한 기사는",F(SANR,48),SUB)
