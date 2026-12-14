@@ -726,6 +726,10 @@
     "korea:/news/policyNewsView.do?newsId=148977921&call_from=openData": {
       "date": "2026-12-14",
       "status": "skipped"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200629": {
+      "date": "2026-12-14",
+      "status": "lead"
     }
   }
 }
