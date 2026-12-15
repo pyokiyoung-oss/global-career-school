@@ -1,5 +1,32 @@
 [
   {
+    "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261200660",
+    "source": "고용노동부",
+    "title": "[지역산업특화고용센터] 해양산업_해양일자리 사용설명서 안내",
+    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261200660",
+    "date": "2026-12-15",
+    "sec": "support",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148978002&call_from=openData",
+    "source": "대한민국 정책브리핑·행정안전부",
+    "title": "청년 일경험→취업·지역 정착…우수 지자체에 특교세 43억 원 지원",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978002&call_from=openData",
+    "date": "2026-12-15",
+    "sec": "youth",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148978003&call_from=openData",
+    "source": "대한민국 정책브리핑·보건복지부",
+    "title": "18세 청년 첫 국민연금 보험료 전액 지원…사전신청 10만 명 돌파",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978003&call_from=openData",
+    "date": "2026-12-15",
+    "sec": "youth",
+    "found": "2026-12-15"
+  },
+  {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200601",
     "source": "고용노동부",
     "title": "2027년 청년 플레이그라운드 운영기관 모집 공고",
@@ -15,6 +42,51 @@
     "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200629",
     "date": "2026-12-14",
     "sec": "youth",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56304",
+    "source": "한국산업인력공단",
+    "title": "2027년 디지털 원격훈련 아카이브 운영기관 모집 공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56304&pageNo=&searchType=&searchText=",
+    "date": "2026-12-14",
+    "sec": "support",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56303",
+    "source": "한국산업인력공단",
+    "title": "2027년 기업훈련 탄력운영제 참여기업 모집 공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56303&pageNo=&searchType=&searchText=",
+    "date": "2026-12-14",
+    "sec": "support",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56302",
+    "source": "한국산업인력공단",
+    "title": "2027년 체계적 현장훈련(S-OJT) 참여기업 모집 공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56302&pageNo=&searchType=&searchText=",
+    "date": "2026-12-14",
+    "sec": "support",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56301",
+    "source": "한국산업인력공단",
+    "title": "2027년 (장기)유급휴가훈련 참여기관 모집 공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56301&pageNo=&searchType=&searchText=",
+    "date": "2026-12-14",
+    "sec": "support",
+    "found": "2026-12-15"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56300",
+    "source": "한국산업인력공단",
+    "title": "2027년 외국인근로자(E-9) 특화훈련 참여기관 모집 공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56300&pageNo=&searchType=&searchText=",
+    "date": "2026-12-14",
+    "sec": "support",
     "found": "2026-12-15"
   },
   {
