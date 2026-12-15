@@ -23,5 +23,25 @@
     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20415"
   ],
   "auto": true,
-  "collectedAt": "2026-12-15 18:31"
+  "collectedAt": "2026-12-15 18:31",
+  "charts": [
+    {
+      "title": "대학일자리플러스센터 수기 공모전 장관상 수상자",
+      "unit": "명",
+      "source": "고용노동부 보도자료(2026.12.15)",
+      "items": [
+        {
+          "label": "청년",
+          "value": 9,
+          "text": "9명",
+          "hi": true
+        },
+        {
+          "label": "컨설턴트",
+          "value": 3,
+          "text": "3명"
+        }
+      ]
+    }
+  ]
 }
