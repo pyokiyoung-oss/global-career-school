@@ -27,5 +27,30 @@
     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20424"
   ],
   "auto": true,
-  "collectedAt": "2026-12-16 18:30"
+  "collectedAt": "2026-12-16 18:30",
+  "charts": [
+    {
+      "title": "2026년 사회적가치형 청년 일경험 참여 현황",
+      "unit": "명",
+      "source": "고용노동부 보도자료(2026.12.16)",
+      "items": [
+        {
+          "label": "지원 청년",
+          "value": 1372,
+          "text": "1,372명"
+        },
+        {
+          "label": "과정 수료",
+          "value": 507,
+          "text": "507명",
+          "hi": true
+        },
+        {
+          "label": "정규직 채용",
+          "value": 40,
+          "text": "40명 이상"
+        }
+      ]
+    }
+  ]
 }
