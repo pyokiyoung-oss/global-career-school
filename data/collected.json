@@ -1117,6 +1117,14 @@
     "krivet:/kor/sub.do?menuSn=23&pstNo=NH0000000911": {
       "date": "2026-12-17",
       "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200828": {
+      "date": "2026-12-17",
+      "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200827": {
+      "date": "2026-12-17",
+      "status": "lead"
     }
   }
 }
