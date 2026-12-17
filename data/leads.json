@@ -1,23 +1,5 @@
 [
   {
-    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200769",
-    "source": "고용노동부",
-    "title": "「고용보험지급사무규정」일부개정안 행정예고",
-    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200769",
-    "date": "2026-12-17",
-    "sec": "policy",
-    "found": "2026-12-17"
-  },
-  {
-    "key": "krivet:/kor/sub.do?menuSn=23&pstNo=NH0000000911",
-    "source": "한국직업능력연구원",
-    "title": "“중장년, 일하며 자격 딴다…'취업 후' 취득이 '취업 전' 3배”",
-    "url": "https://www.krivet.re.kr/kor/sub.do?menuSn=23&pstNo=NH0000000911",
-    "date": "2026-12-17",
-    "sec": "midlife",
-    "found": "2026-12-17"
-  },
-  {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200734",
     "source": "고용노동부",
     "title": "산업재해예방시설자금 융자금 지원사업 및 클린사업장 조성지원사업 운영규정 일부개정안 행정예고",
@@ -52,15 +34,6 @@
     "date": "2026-12-16",
     "sec": "youth",
     "found": "2026-12-16"
-  },
-  {
-    "key": "mods:/board.es?mid=a10301030600&act=view&bid=11814&list_no=448338",
-    "source": "국가데이터처",
-    "title": "2025년 육아휴직통계 결과(잠정)",
-    "url": "https://mods.go.kr/board.es?mid=a10301030600&act=view&bid=11814&list_no=448338",
-    "date": "2026-12-16",
-    "sec": "policy",
-    "found": "2026-12-17"
   },
   {
     "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261200660",
