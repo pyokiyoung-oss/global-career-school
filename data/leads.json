@@ -1,5 +1,131 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200995",
+    "source": "고용노동부",
+    "title": "2026년도 직업능력개발훈련 집체 심사평가 이의신청 결과 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200995",
+    "date": "2026-12-18",
+    "sec": "training",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200994",
+    "source": "고용노동부",
+    "title": "(가칭)K-노동복지회의소 네이밍 공모 수상작 및 참가상 명단 알림",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200994",
+    "date": "2026-12-18",
+    "sec": "support",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200992",
+    "source": "고용노동부",
+    "title": "2026년 기업 맞춤형 국가기간산업직종 훈련과정 이의 신청 결과 공고(2026-638)",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200992",
+    "date": "2026-12-18",
+    "sec": "training",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200918",
+    "source": "고용노동부",
+    "title": "2026년 장애인 고용의무 불이행 기관·기업 명단공표",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200918",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200956",
+    "source": "고용노동부",
+    "title": "「특수형태근로종사자에 대한 산재보험료 및 보험급여 산정의 기초가 되는 보수액 및 평균임금」 고시폐지안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200956",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200955",
+    "source": "고용노동부",
+    "title": "「최고·최저 보상기준 금액」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200955",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200954",
+    "source": "고용노동부",
+    "title": "「진폐고시임금」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200954",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200953",
+    "source": "고용노동부",
+    "title": "「진단수당」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200953",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200952",
+    "source": "고용노동부",
+    "title": "「중·소기업 사업주에 대한 산재보험료 및 보험급여 산정의 기초가 되는 보수액 및 평균임금」고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200952",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200951",
+    "source": "고용노동부",
+    "title": "「전체 근로자의 임금 평균액의 증감률 및 소비자물가변동률」고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200951",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200950",
+    "source": "고용노동부",
+    "title": "「장례비 최고·최저 금액」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200950",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200949",
+    "source": "고용노동부",
+    "title": "「소득확인이 어려운 직종의 노무제공자에 대한 산재보험료 및 보험급여 산정의 기초가 되는 월 보수액 및 평균보수 등」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200949",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200948",
+    "source": "고용노동부",
+    "title": "「산업재해보상보험 요양급여 산정기준」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200948",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200947",
+    "source": "고용노동부",
+    "title": "「무급가족종사자에 대한 산재보험료 및 보험급여 산정의 기초가 되는 보수액 및 평균임금」 고시안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200947",
+    "date": "2026-12-18",
+    "sec": "policy",
+    "found": "2026-12-19"
+  },
+  {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200769",
     "source": "고용노동부",
     "title": "「고용보험지급사무규정」일부개정안 행정예고",
@@ -16,6 +142,24 @@
     "date": "2026-12-17",
     "sec": "midlife",
     "found": "2026-12-17"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200828",
+    "source": "고용노동부",
+    "title": "2027년 구직자 취업역량강화 프로그램 위탁사업 운영기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200828",
+    "date": "2026-12-17",
+    "sec": "support",
+    "found": "2026-12-19"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261200827",
+    "source": "고용노동부",
+    "title": "2027년 심리안정지원 위탁사업 운영기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261200827",
+    "date": "2026-12-17",
+    "sec": "support",
+    "found": "2026-12-19"
   },
   {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200734",
