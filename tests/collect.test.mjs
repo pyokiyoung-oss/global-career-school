@@ -185,3 +185,22 @@ test('정책브리핑 정책뉴스 API 응답을 읽는다', () => {
   assert.equal(u.searchParams.get('startDate'), '20261206');
   assert.equal(u.searchParams.get('endDate'), '20261208');
 });
+
+import { mergePending, stripPending, loadPending } from '../scripts/lib/pending.mjs';
+import os from 'node:os';
+import nodePath from 'node:path';
+test('열린 수집 PR에 이미 올라간 글은 다시 올리지 않고, 저장할 때는 그 기록을 뺀다', () => {
+  const state = { moel: { '1': { status: 'drafted' } }, seen: {} };
+  const pr = { moel: { '1': { status: 'skipped' }, '2': { status: 'drafted' } }, seen: { 'a:x': { status: 'lead' } } };
+  assert.equal(mergePending(state, pr), 2);
+  assert.equal(state.moel['1'].status, 'drafted');      // 원래 기록은 그대로
+  assert.ok(state.moel['2'] && state.seen['a:x']);       // 열린 PR의 글은 건너뛰게 됨
+  stripPending(state);
+  assert.deepEqual(Object.keys(state.moel), ['1']);
+  assert.deepEqual(state.seen, {});
+  const dir = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'pending-'));
+  fs.writeFileSync(nodePath.join(dir, '45.json'), JSON.stringify(pr));
+  fs.writeFileSync(nodePath.join(dir, 'bad.json'), '{');
+  assert.deepEqual(loadPending(dir).map(p => p.name), ['45']);
+  assert.deepEqual(loadPending(nodePath.join(dir, 'none')), []);
+});
