@@ -2,6 +2,7 @@
 # 발굴처 목록은 scripts/lib/sources.mjs. 본문이 없는 글은 PR에 "취재 후보"로 올리고 data/leads.json에 쌓습니다.
 # 기본: 초안을 bot/news-날짜 브랜치에 올리고 PR을 엽니다. PR을 병합하면 사이트에 게재됩니다(편집부 승인).
 # 사진: 보도자료에 사진이 있으면 함께 가져오고, Secret OPENAI_API_KEY가 있으면 사진 없는 기사에 AI 이미지를 만듭니다.
+# 아직 병합 안 된 수집 PR(bot/news-*)에 이미 올라간 글은 새 PR에 다시 올리지 않습니다.
 # 수동 실행(Run workflow) 뒤 3시간 안에 돌아오는 예약 실행은 건너뜁니다(수동 실행으로 대체).
 # 고용 지표: Secret KOSIS_API_KEY가 있으면 메인 고용 지표 띠(data/stats.json)를 KOSIS 최신 월 수치로 갱신합니다.
 # 저장소 변수 AUTO_PUBLISH=true 로 두면 숫자 대조를 통과한 초안을 바로 main에 올려 게재합니다.
@@ -60,6 +61,18 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - name: 열린 수집 PR의 기록 받기(중복 방지)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/pending
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 50 --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("bot/news-")) | "\(.number) \(.headRefName)"' |
+          while read -r num ref; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/data/collected.json?ref=$ref" -H 'Accept: application/vnd.github.raw' > "out/pending/$num.json" \
+              || { echo "::warning::#$num 기록을 받지 못했습니다"; rm -f "out/pending/$num.json"; }
+          done
+          ls out/pending
       - name: 보도자료 수집과 초안 작성(사진 포함)
         run: node scripts/collect.mjs ${{ inputs.images_only && '--images-only' || '' }}
         env:

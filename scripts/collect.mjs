@@ -13,6 +13,7 @@ import { classify, excerptDraft, aiDraft } from './lib/draft.mjs';
 import { SECTIONS } from '../site/config.mjs';
 import { verifyNumbers } from './lib/verify.mjs';
 import { SOURCES, MANUAL, NOISE, parseRss, parseBoard, parseKoreaApi, koreaApiUrl, itemKey } from './lib/sources.mjs';
+import { mergePending, loadPending, stripPending } from './lib/pending.mjs';
 import { findPhotos, captionFromName, download, aiImage, imagePrompt, findLocalImage } from './lib/images.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -52,6 +53,10 @@ const statePath = path.join(ROOT, 'data/collected.json');
 // --fixtures(테스트)는 저장소의 수집 기록과 무관하게 빈 상태로 돌립니다
 const state = !FIX && fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : { moel: {} };
 state.seen ||= {};
+// 열린 수집 PR에 이미 올라간 글은 건너뜁니다(PENDING_DIR, 워크플로가 채움)
+const pending = FIX ? [] : loadPending(process.env.PENDING_DIR || path.join(ROOT, 'out/pending'));
+const pendingAdded = pending.reduce((n, p) => n + mergePending(state, p.state), 0);
+if (pending.length) console.log(`열린 수집 PR ${pending.length}건(${pending.map(p => '#' + p.name).join(', ')})의 기록 ${pendingAdded}건을 반영해 중복을 건너뜁니다.`);
 const leadsPath = path.join(ROOT, 'data/leads.json');
 const leads = !FIX && fs.existsSync(leadsPath) ? JSON.parse(fs.readFileSync(leadsPath, 'utf8')) : [];
 const MAX_LEADS = Number(process.env.MAX_LEADS || 40);
@@ -253,7 +258,7 @@ try {
   report.errors.push(e.message);
   process.exitCode = 1;
 } finally {
-  if (!DRY && !IMAGES_ONLY && !FIX) fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
+  if (!DRY && !IMAGES_ONLY && !FIX) fs.writeFileSync(statePath, JSON.stringify(stripPending(state), null, 2) + '\n');
   const md = summary();
   console.log(md);
   fs.mkdirSync(path.join(ROOT, 'out'), { recursive: true });
