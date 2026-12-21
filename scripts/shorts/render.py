@@ -226,6 +226,12 @@ def build_audio(scenes, tts, voice, tail):
     audio.append(np.zeros(int(SR * tail), dtype=np.float32)); t += tail; scenes[-1]['end'] = t
     return np.concatenate(audio), t
 
+def _ko(n):
+    """날짜 숫자를 한글로 읽기(1~31). 음성이 '22일'을 '20일'처럼 흘려 읽는 일을 막는다."""
+    u = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구']
+    t, o = divmod(n, 10)
+    return ((u[t] if t > 1 else '') + ('십' if t else '') + u[o]) or '영'
+
 def render(spec_path, use_dummy=False):
     global cfg
     raw = open(spec_path, 'rb').read(); cfg = json.loads(raw)
@@ -238,7 +244,8 @@ def render(spec_path, use_dummy=False):
     # 고정 순서: 시작 멘트(날짜 + 후원) → 본문 → 사이트 안내 → 후원 멘트 (기영 지시)
     sponsor = cfg.get('sponsor', '서울현대교육재단')
     scenes.insert(0, {"type": "intro", "date": f"{y}년 {m}월 {d}일 {wd}요일", "topic": cfg['topic'],
-                      "lines": [f"{m}월 {d}일 {wd}요일, {sponsor}이 후원하는 잡플레어 뉴스입니다."]})
+                      "lines": [[f"{_ko(m)}월 {_ko(d)}일 {wd}요일, {sponsor}이 후원하는 잡플레어 뉴스입니다.",
+                                 f"{m}월 {d}일 {wd}요일, {sponsor}이 후원하는 잡플레어 뉴스입니다."]]})
     scenes.append({"type": "end", "url": "shedu.shop", "lines": ["자세한 내용은 잡플레어 뉴스에서 확인하세요."]})
     scenes.append({"type": "sponsor", "sec": "후원", "lines": [f"이 영상은 {sponsor}이 후원합니다."]})
     voice = {**DEFAULT_VOICE, **cfg.get('voice', {})}
