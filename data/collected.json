@@ -384,6 +384,11 @@
       "date": "2026-12-18",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20452": {
+      "date": "2026-12-21",
+      "status": "drafted",
+      "how": "excerpt"
     }
   },
   "seen": {
