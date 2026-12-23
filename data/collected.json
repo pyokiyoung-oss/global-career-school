@@ -385,6 +385,26 @@
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     },
+    "20447": {
+      "date": "2026-12-21",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20448": {
+      "date": "2026-12-21",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20449": {
+      "date": "2026-12-21",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20452": {
+      "date": "2026-12-21",
+      "status": "drafted",
+      "how": "excerpt"
+    },
     "20453": {
       "date": "2026-12-22",
       "status": "skipped",
@@ -425,25 +445,10 @@
       "status": "drafted",
       "how": "excerpt"
     },
-    "20447": {
-      "date": "2026-12-21",
+    "20469": {
+      "date": "2026-12-23",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
-    },
-    "20448": {
-      "date": "2026-12-21",
-      "status": "skipped",
-      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
-    },
-    "20449": {
-      "date": "2026-12-21",
-      "status": "skipped",
-      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
-    },
-    "20452": {
-      "date": "2026-12-21",
-      "status": "drafted",
-      "how": "excerpt"
     }
   },
   "seen": {
@@ -1498,6 +1503,14 @@
     "korea:/news/policyNewsView.do?newsId=148978401&call_from=openData": {
       "date": "2026-12-21",
       "status": "noise"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201209": {
+      "date": "2026-12-23",
+      "status": "noise"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201207": {
+      "date": "2026-12-23",
+      "status": "skipped"
     }
   }
 }

@@ -54,6 +54,33 @@
     "found": "2026-12-22"
   },
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201045",
+    "source": "고용노동부",
+    "title": "「국민 평생 직업능력 개발법」 위반사실의 공표",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201045",
+    "date": "2026-12-21",
+    "sec": "training",
+    "found": "2026-12-21"
+  },
+  {
+    "key": "50plus:/detail.do?id=79228535",
+    "source": "서울시50플러스재단",
+    "title": "[✅서부] 2027년 서울시설공단 채용설명회 사전 안내(1월 중)",
+    "url": "https://www.50plus.or.kr/detail.do?id=79228535",
+    "date": "2026-12-21",
+    "sec": "midlife",
+    "found": "2026-12-21"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148978417&call_from=openData",
+    "source": "대한민국 정책브리핑·농림축산식품부",
+    "title": "내년 농식품 바우처 지원금 평균 25% 증액…18만 가구 지원",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978417&call_from=openData",
+    "date": "2026-12-21",
+    "sec": "support",
+    "found": "2026-12-21"
+  },
+  {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200999",
     "source": "고용노동부",
     "title": "고용노동부와 그 소속기관 직제 시행규칙 일부개정령(안) 입법예고",
@@ -187,6 +214,15 @@
     "date": "2026-12-18",
     "sec": "policy",
     "found": "2026-12-18"
+  },
+  {
+    "key": "mods:/board.es?mid=a10301061000&act=view&bid=0067&list_no=448394",
+    "source": "국가데이터처",
+    "title": "2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과",
+    "url": "https://mods.go.kr/board.es?mid=a10301061000&act=view&bid=0067&list_no=448394",
+    "date": "2026-12-18",
+    "sec": "youth",
+    "found": "2026-12-21"
   },
   {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200769",
@@ -592,41 +628,5 @@
     "date": "2026-12-03",
     "sec": "training",
     "found": "2026-12-08"
-  },
-  {
-    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201045",
-    "source": "고용노동부",
-    "title": "「국민 평생 직업능력 개발법」 위반사실의 공표",
-    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201045",
-    "date": "2026-12-21",
-    "sec": "training",
-    "found": "2026-12-21"
-  },
-  {
-    "key": "50plus:/detail.do?id=79228535",
-    "source": "서울시50플러스재단",
-    "title": "[✅서부] 2027년 서울시설공단 채용설명회 사전 안내(1월 중)",
-    "url": "https://www.50plus.or.kr/detail.do?id=79228535",
-    "date": "2026-12-21",
-    "sec": "midlife",
-    "found": "2026-12-21"
-  },
-  {
-    "key": "korea:/news/policyNewsView.do?newsId=148978417&call_from=openData",
-    "source": "대한민국 정책브리핑·농림축산식품부",
-    "title": "내년 농식품 바우처 지원금 평균 25% 증액…18만 가구 지원",
-    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978417&call_from=openData",
-    "date": "2026-12-21",
-    "sec": "support",
-    "found": "2026-12-21"
-  },
-  {
-    "key": "mods:/board.es?mid=a10301061000&act=view&bid=0067&list_no=448394",
-    "source": "국가데이터처",
-    "title": "2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과",
-    "url": "https://mods.go.kr/board.es?mid=a10301061000&act=view&bid=0067&list_no=448394",
-    "date": "2026-12-18",
-    "sec": "youth",
-    "found": "2026-12-21"
   }
 ]
