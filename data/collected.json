@@ -385,6 +385,26 @@
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     },
+    "20447": {
+      "date": "2026-12-21",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20448": {
+      "date": "2026-12-21",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20449": {
+      "date": "2026-12-21",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20452": {
+      "date": "2026-12-21",
+      "status": "drafted",
+      "how": "excerpt"
+    },
     "20453": {
       "date": "2026-12-22",
       "status": "skipped",
@@ -425,25 +445,40 @@
       "status": "drafted",
       "how": "excerpt"
     },
-    "20447": {
-      "date": "2026-12-21",
+    "20461": {
+      "date": "2026-12-23",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     },
-    "20448": {
-      "date": "2026-12-21",
+    "20462": {
+      "date": "2026-12-23",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     },
-    "20449": {
-      "date": "2026-12-21",
+    "20463": {
+      "date": "2026-12-23",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     },
-    "20452": {
-      "date": "2026-12-21",
+    "20464": {
+      "date": "2026-12-23",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20465": {
+      "date": "2026-12-23",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20466": {
+      "date": "2026-12-23",
       "status": "drafted",
       "how": "excerpt"
+    },
+    "20468": {
+      "date": "2026-12-23",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     }
   },
   "seen": {
@@ -1498,6 +1533,78 @@
     "korea:/news/policyNewsView.do?newsId=148978401&call_from=openData": {
       "date": "2026-12-21",
       "status": "noise"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201196": {
+      "date": "2026-12-23",
+      "status": "noise"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201160": {
+      "date": "2026-12-23",
+      "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201159": {
+      "date": "2026-12-23",
+      "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201157": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201164": {
+      "date": "2026-12-23",
+      "status": "lead"
+    },
+    "hrdk:/3/1/1?k=56322": {
+      "date": "2026-12-23",
+      "status": "lead"
+    },
+    "mods:/board.es?mid=a10301080700&act=view&bid=228&list_no=448439": {
+      "date": "2026-12-22",
+      "status": "skipped"
+    },
+    "mods:/board.es?mid=a10301020400&act=view&bid=205&list_no=448438": {
+      "date": "2026-12-22",
+      "status": "skipped"
+    },
+    "mods:/board.es?mid=a10301020300&act=view&bid=204&list_no=448427": {
+      "date": "2026-12-22",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978646&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "lead"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978647&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978630&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978635&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978640&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978617&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "noise"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978611&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "korea:/news/policyNewsView.do?newsId=148978634&call_from=openData": {
+      "date": "2026-12-23",
+      "status": "skipped"
+    },
+    "krivet:/kor/sub.do?menuSn=23&pstNo=NH0000000917": {
+      "date": "2026-12-23",
+      "status": "lead"
     }
   }
 }
