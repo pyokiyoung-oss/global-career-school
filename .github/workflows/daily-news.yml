@@ -54,7 +54,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -74,7 +74,15 @@ jobs:
           done
           ls out/pending
       - name: 보도자료 수집과 초안 작성(사진 포함)
-        run: node scripts/collect.mjs ${{ inputs.images_only && '--images-only' || '' }}
+        # 새벽에 정부 누리집 접속이 몇 분씩 끊기는 일이 있어, 실패하면 5분·10분 뒤 두 번 더 시도
+        run: |
+          for wait in 300 600 0; do
+            if node scripts/collect.mjs ${{ inputs.images_only && '--images-only' || '' }}; then exit 0; fi
+            [ "$wait" = 0 ] && exit 1
+            echo "::warning::수집 실패, $((wait / 60))분 뒤 다시 시도합니다"
+            git checkout -- . && git clean -fdq -- content data images
+            sleep "$wait"
+          done
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
