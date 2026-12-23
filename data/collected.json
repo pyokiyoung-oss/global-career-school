@@ -479,6 +479,11 @@
       "date": "2026-12-23",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20469": {
+      "date": "2026-12-23",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     }
   },
   "seen": {
@@ -1605,6 +1610,14 @@
     "krivet:/kor/sub.do?menuSn=23&pstNo=NH0000000917": {
       "date": "2026-12-23",
       "status": "lead"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201209": {
+      "date": "2026-12-23",
+      "status": "noise"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201207": {
+      "date": "2026-12-23",
+      "status": "skipped"
     }
   }
 }
