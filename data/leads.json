@@ -1,5 +1,59 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201127",
+    "source": "고용노동부",
+    "title": "2027년 대지급금 조력지원 공인노무사 공개모집(안)",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201127",
+    "date": "2026-12-22",
+    "sec": "support",
+    "found": "2026-12-22"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201096",
+    "source": "고용노동부",
+    "title": "2027년 고용평등상담실 운영 희망단체 공모",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201096",
+    "date": "2026-12-22",
+    "sec": "support",
+    "found": "2026-12-22"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201077",
+    "source": "고용노동부",
+    "title": "「산재보상 대리인 선임신청을 할 수 있는 사람의 기준이 되는 월평균보수」 고시 제정안 행정예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201077",
+    "date": "2026-12-22",
+    "sec": "policy",
+    "found": "2026-12-22"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201076",
+    "source": "고용노동부",
+    "title": "산업재해보상보험법 시행규칙 일부개정령안 입법예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201076",
+    "date": "2026-12-22",
+    "sec": "policy",
+    "found": "2026-12-22"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201075",
+    "source": "고용노동부",
+    "title": "산업재해보상보험법 시행령 일부개정령안 입법예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201075",
+    "date": "2026-12-22",
+    "sec": "policy",
+    "found": "2026-12-22"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201074",
+    "source": "고용노동부",
+    "title": "산업재해보상보험법 시행령 일부개정령안 입법예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201074",
+    "date": "2026-12-22",
+    "sec": "policy",
+    "found": "2026-12-22"
+  },
+  {
     "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261200999",
     "source": "고용노동부",
     "title": "고용노동부와 그 소속기관 직제 시행규칙 일부개정령(안) 입법예고",
@@ -538,5 +592,41 @@
     "date": "2026-12-03",
     "sec": "training",
     "found": "2026-12-08"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201045",
+    "source": "고용노동부",
+    "title": "「국민 평생 직업능력 개발법」 위반사실의 공표",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201045",
+    "date": "2026-12-21",
+    "sec": "training",
+    "found": "2026-12-21"
+  },
+  {
+    "key": "50plus:/detail.do?id=79228535",
+    "source": "서울시50플러스재단",
+    "title": "[✅서부] 2027년 서울시설공단 채용설명회 사전 안내(1월 중)",
+    "url": "https://www.50plus.or.kr/detail.do?id=79228535",
+    "date": "2026-12-21",
+    "sec": "midlife",
+    "found": "2026-12-21"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148978417&call_from=openData",
+    "source": "대한민국 정책브리핑·농림축산식품부",
+    "title": "내년 농식품 바우처 지원금 평균 25% 증액…18만 가구 지원",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978417&call_from=openData",
+    "date": "2026-12-21",
+    "sec": "support",
+    "found": "2026-12-21"
+  },
+  {
+    "key": "mods:/board.es?mid=a10301061000&act=view&bid=0067&list_no=448394",
+    "source": "국가데이터처",
+    "title": "2017~2024년 소득이동통계 청년층 노동시장 이행기 분석 결과",
+    "url": "https://mods.go.kr/board.es?mid=a10301061000&act=view&bid=0067&list_no=448394",
+    "date": "2026-12-18",
+    "sec": "youth",
+    "found": "2026-12-21"
   }
 ]
