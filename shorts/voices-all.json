@@ -13312,37 +13312,6 @@
   "preview_url": "https://static2.typecast.ai/c/audio_QA-approved_1761021415637/250929142928_630ddaf7d139b3219b28dd48_SSFM-V3_0.mp3"
  },
  {
-  "voice_id": "tc_6059dbe12fbc0b7887584a05",
-  "voice_name": {
-   "eng": "Newscaster John",
-   "kor": "존 앵커"
-  },
-  "voice_type": "original",
-  "models": [
-   {
-    "version": "ssfm-v30",
-    "emotions": [
-     "angry",
-     "happy",
-     "normal",
-     "sad",
-     "tonedown",
-     "toneup",
-     "whisper"
-    ]
-   }
-  ],
-  "gender": "male",
-  "age": "middle_age",
-  "use_cases": [
-   "News Reporter",
-   "Announcer",
-   "Ads/Promotion",
-   "E-learning/Explainer"
-  ],
-  "preview_url": "https://static2.typecast.ai/c/audio_QA-approved_1761021415637/251017150424_6059dbe12fbc0b7887584a05_SSFM-V3_0.mp3"
- },
- {
   "voice_id": "tc_630494401f5003bebbfdafe3",
   "voice_name": {
    "eng": "Haejun",
