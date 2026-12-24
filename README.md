@@ -75,7 +75,7 @@ node scripts/collect.mjs --dry-run   # 접속·분류만 점검
 
 ## 숏폼 브리핑 (유튜브 쇼츠 + 사이트 숏폼 코너)
 주 2회(화·금) 고용 동향·정책을 1분 안팎 세로 영상으로 만듭니다. 음성과 영상이 GitHub에서 한 번에 만들어집니다.
-1. `shorts/src/epNN.json`에 대본과 도표 숫자를 씁니다(형식은 `ep01.json` 참고). 시작 멘트("M월 D일 X요일, 서울현대교육재단이 후원하는 잡플레어 뉴스입니다."), 사이트 안내, 끝 멘트("이 영상은 서울현대교육재단이 후원합니다.")는 자동으로 붙습니다.
+1. `shorts/src/epNN.json`에 대본과 도표 숫자를 씁니다(형식은 `ep01.json` 참고). 시작 멘트("M월 D일 X요일, 잡플레어 뉴스입니다.")와 끝의 사이트 안내는 자동으로 붙습니다. 후원 문구는 넣지 않습니다. 화면·멘트 구성을 바꾸면 `render.py`의 `FORMAT`을 올려 모든 편을 다시 만듭니다.
 2. 이 파일을 고치는 PR을 올리면 Actions 「숏폼 제작」이 타입캐스트 음성(Secret `TYPECAST_API_KEY`)으로 `media/shorts/epNN.mp4`·`.jpg`·`.srt`와 `content/shorts/epNN.json`을 만들어 같은 PR에 커밋합니다.
 3. 미리보기에서 영상을 확인하고 PR을 병합하면 메인 "숏폼 브리핑"과 `/shorts/`에 게재됩니다. `media/shorts/epNN.mp4`를 받아 유튜브에 올리고, 영상 ID를 `shorts/src/epNN.json`의 `"youtube"`에 넣으면 사이트도 유튜브 플레이어로 바뀝니다.
 

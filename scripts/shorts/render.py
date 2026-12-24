@@ -189,24 +189,15 @@ def r_end(d,p,sc):
     ctext(d,880,sc["url"],F(SAN,56),FL)
     ctext(d,990,"노동시장 리포트 · 주 2회 숏폼 브리핑",F(SANR,38),SUB)
 
-def r_sponsor(d,p,sc):
-    d.rectangle([0,300,W,1530],fill=PAPER)
-    ctext(d,600,"이 영상은",F(SANR,60),SUB)
-    k=ease(p/0.35)
-    ctext(d,700,"서울현대교육재단이",F(SER,104),INK)
-    d.line([W/2-300*k,870,W/2+300*k,870],fill=FL,width=6)
-    ctext(d,910,"후원합니다.",F(SER,80),INK)
-
 def r_intro(d,p,sc):
     k=ease(p/0.3)
     ctext(d,520,sc["date"],F(SAN,46),FL)
     d.line([W/2-200*k,600,W/2+200*k,600],fill=INK,width=3)
-    ctext(d,650,"서울현대교육재단이 후원하는",F(SANR,48),SUB)
-    ctext(d,730,"잡플레어 뉴스",F(SER,140),INK)
+    ctext(d,680,"잡플레어 뉴스",F(SER,140),INK)
     ctext(d,930,"숏폼 브리핑 · "+cfg["issue"].split(" · ")[0].replace("숏폼 브리핑 ",""),F(SAN,40),SUB)
     ctext(d,1010,"오늘의 주제 : "+sc["topic"],F(SER,52),INK)
 
-R={"intro":r_intro,"hook":r_hook,"big":r_big,"div":r_div,"quote":r_quote,"end":r_end,"sponsor":r_sponsor}
+R={"intro":r_intro,"hook":r_hook,"big":r_big,"div":r_div,"quote":r_quote,"end":r_end}
 
 def build_audio(scenes, tts, voice, tail):
     flat = [(si, txt) for si, sc in enumerate(scenes) for txt in sc['lines']]
@@ -241,13 +232,11 @@ def render(spec_path, use_dummy=False):
     wd = WEEK[_dt.date(y, m, d).weekday()]
     cfg.setdefault('issue', f'숏폼 브리핑 제{no}호 · {y}년 {m}월 {d}일({wd})')
     scenes = cfg['scenes']
-    # 고정 순서: 시작 멘트(날짜 + 후원) → 본문 → 사이트 안내 → 후원 멘트 (기영 지시)
-    sponsor = cfg.get('sponsor', '서울현대교육재단')
+    # 고정 순서: 시작 멘트(날짜) → 본문 → 사이트 안내. 후원 문구는 넣지 않음(12-24 기영 지시: 독립 언론 지향)
     scenes.insert(0, {"type": "intro", "date": f"{y}년 {m}월 {d}일 {wd}요일", "topic": cfg['topic'],
-                      "lines": [[f"{_ko(m)}월 {_ko(d)}일 {wd}요일, {sponsor}이 후원하는 잡플레어 뉴스입니다.",
-                                 f"{m}월 {d}일 {wd}요일, {sponsor}이 후원하는 잡플레어 뉴스입니다."]]})
+                      "lines": [[f"{_ko(m)}월 {_ko(d)}일 {wd}요일, 잡플레어 뉴스입니다.",
+                                 f"{m}월 {d}일 {wd}요일, 잡플레어 뉴스입니다."]]})
     scenes.append({"type": "end", "url": "shedu.shop", "lines": ["자세한 내용은 잡플레어 뉴스에서 확인하세요."]})
-    scenes.append({"type": "sponsor", "sec": "후원", "lines": [f"이 영상은 {sponsor}이 후원합니다."]})
     voice = {**DEFAULT_VOICE, **cfg.get('voice', {})}
     if not use_dummy and (not os.environ.get('TYPECAST_API_KEY') or not voice.get('id')):
         why = 'Secret TYPECAST_API_KEY가 없어' if not os.environ.get('TYPECAST_API_KEY') else '대본 파일 voice.id가 비어 있어'
@@ -274,7 +263,7 @@ def render(spec_path, use_dummy=False):
         im = Image.new('RGB', (W, H), PAPER); dr = ImageDraw.Draw(im)
         masthead(dr, sc.get('sec', cfg['sec']))
         R[sc['type']](dr, p, sc)
-        if sc['type'] != 'sponsor': caption(dr, tm, sc)
+        caption(dr, tm, sc)
         tk = footer(dr, tm); im.paste(tk, (210, 1610)); dr.line([60, 1760, W - 60, 1760], fill=RULE, width=2)
         ctext(dr, 1780, 'ⓒ 잡플레어 뉴스 · 무단 전재 및 재배포 금지', F(SANR, 26), SUB)
         fade = min(1, (tm - sc['start']) / 0.2)
@@ -291,12 +280,18 @@ def render(spec_path, use_dummy=False):
     site = {"id": vid, "no": no, "d": f"{cfg['date']} {cfg.get('time', '07:00')}", "sec": cfg.get('siteSec', 'labor'), "k": cfg['sec'],
             "t": cfg['title'], "l": cfg['summary'], "video": f"/media/shorts/{vid}.mp4", "poster": f"/media/shorts/{vid}.jpg",
             "dur": round(total), "youtube": cfg.get('youtube', ''), "script": [s[2] for s in subs], "src": cfg['src'],
-            "sponsor": sponsor, "aiVoice": True, "srcHash": hashlib.sha256(raw).hexdigest()[:16]}
+            "aiVoice": True, "srcHash": src_hash(raw)}
     if use_dummy: site['hold'] = True  # 무음 점검본은 사이트에 올리지 않음
     os.makedirs(os.path.join(ROOT, 'content', 'shorts'), exist_ok=True)
     with open(os.path.join(ROOT, 'content', 'shorts', f'{vid}.json'), 'w') as f: json.dump(site, f, ensure_ascii=False, indent=2); f.write('\n')
     print(f'{vid}: {total:.1f}초, {len(subs)}문장 → {mp4}')
     if total > 60: print(f'::warning::{vid}가 {total:.0f}초로 1분을 넘습니다. 대본을 줄이거나 voice.tempo를 올리세요.')
+
+# 화면·멘트 구성이 바뀌면 FORMAT을 올린다 → --changed가 모든 편을 다시 만든다.
+FORMAT = 2  # 2: 후원 문구 삭제(2026-12-24)
+
+def src_hash(raw):
+    return hashlib.sha256(raw + f'|format{FORMAT}'.encode()).hexdigest()[:16]
 
 def changed():
     src = os.path.join(ROOT, 'shorts', 'src'); out = []
@@ -305,7 +300,7 @@ def changed():
         raw = open(os.path.join(src, fn), 'rb').read(); vid = json.loads(raw)['id']
         meta = os.path.join(ROOT, 'content', 'shorts', f'{vid}.json')
         old = json.load(open(meta)).get('srcHash') if os.path.exists(meta) else None
-        if old != hashlib.sha256(raw).hexdigest()[:16]: out.append(os.path.join(src, fn))
+        if old != src_hash(raw): out.append(os.path.join(src, fn))
     return out
 
 if __name__ == '__main__':

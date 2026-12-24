@@ -7,7 +7,7 @@
 import argparse, json, os, sys, urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 KEY = os.environ.get('TYPECAST_API_KEY') or sys.exit('TYPECAST_API_KEY가 없습니다.')
-SAMPLE = '12월 8일 화요일, 서울현대교육재단이 후원하는 잡플레어 뉴스입니다. 10월 취업자는 1년 전보다 13만 9천 명 늘었습니다. 그런데 청년 취업자는 19만 6천 명 줄었습니다.'
+SAMPLE = '12월 8일 화요일, 잡플레어 뉴스입니다. 10월 취업자는 1년 전보다 13만 9천 명 늘었습니다. 그런데 청년 취업자는 19만 6천 명 줄었습니다.'
 
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'X-API-KEY': KEY}), timeout=60) as r: return json.load(r)
