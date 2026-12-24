@@ -8,7 +8,7 @@
   "l": "2027년 고용노동부 예산이 12월 3일 국회를 통과했습니다. 청년 첫 취업을 돕는 K-유스개런티가 새로 생기고, 구직촉진수당은 월 65만 원으로 오릅니다.",
   "video": "/media/shorts/ep03.mp4",
   "poster": "/media/shorts/ep03.jpg",
-  "dur": 49,
+  "dur": 50,
   "youtube": "",
   "script": [
     "12월 15일 화요일, 잡플레어 뉴스입니다.",
@@ -32,5 +32,5 @@
     ]
   ],
   "aiVoice": true,
-  "srcHash": "20ff4d2814076d82"
+  "srcHash": "3cc372d9b4482810"
 }

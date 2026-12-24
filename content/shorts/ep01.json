@@ -8,7 +8,7 @@
   "l": "국가데이터처 「2026년 10월 고용동향」 핵심을 1분에 정리했습니다. 청년 고용률은 42.9%로 10월 기준 2020년 이후 가장 낮았습니다.",
   "video": "/media/shorts/ep01.mp4",
   "poster": "/media/shorts/ep01.jpg",
-  "dur": 40,
+  "dur": 43,
   "youtube": "",
   "script": [
     "12월 8일 화요일, 잡플레어 뉴스입니다.",
@@ -29,5 +29,5 @@
     ]
   ],
   "aiVoice": true,
-  "srcHash": "68a2359bdd5350ea"
+  "srcHash": "4cec565c66554336"
 }
