@@ -25,7 +25,7 @@ def F(p, s):
 WEEK = '월화수목금토일'
 
 # ---------- 음성 ----------
-DEFAULT_VOICE = {"id": "tc_68d4b115f0486108a7eefb37", "model": "ssfm-v30", "tempo": 1.0, "pitch": 0, "emotion": "normal", "intensity": 1.0}
+DEFAULT_VOICE = {"id": "tc_68d4b115f0486108a7eefb37", "model": "ssfm-v30", "tempo": 0.95, "pitch": 0, "emotion": "normal", "intensity": 1.0}
 
 def typecast(text, v, prev='', nxt=''):
     key = os.environ.get('TYPECAST_API_KEY')
