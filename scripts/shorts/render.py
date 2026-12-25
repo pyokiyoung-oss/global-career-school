@@ -167,7 +167,7 @@ def r_div(d,p,sc):
         lx= cx-20-tw(d,lab,fl) if v>0 else cx+20
         d.text((lx,yy+bh/2-30),lab,font=fl,fill=INK)
         if k>0.85:
-            vs=("+" if v>0 else "−")+f"{abs(v):.1f}"; fv=F(SER,44)
+            vs=("+" if v>0 else "−")+f"{abs(v):.{sc.get('dec',1)}f}"; fv=F(SER,44)
             vx= cx+L+14 if v>0 else cx-L-14-tw(d,vs,fv)
             d.text((vx,yy+bh/2-34),vs,font=fv,fill=col)
 
