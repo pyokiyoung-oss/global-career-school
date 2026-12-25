@@ -1,5 +1,59 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201285",
+    "source": "고용노동부",
+    "title": "2027년 청년일자리강소기업 선정결과 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201285",
+    "date": "2026-12-24",
+    "sec": "youth",
+    "found": "2026-12-24"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201255",
+    "source": "고용노동부",
+    "title": "2027년 노동센터 활성화 지원사업 참여기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201255",
+    "date": "2026-12-24",
+    "sec": "support",
+    "found": "2026-12-24"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201254",
+    "source": "고용노동부",
+    "title": "2027년 취약노동자 일터개선 지원사업 참여기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201254",
+    "date": "2026-12-24",
+    "sec": "support",
+    "found": "2026-12-24"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201229",
+    "source": "고용노동부",
+    "title": "「산업안전보건기준에 관한 규칙」 일부개정령안 입법예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201229",
+    "date": "2026-12-24",
+    "sec": "policy",
+    "found": "2026-12-24"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201227",
+    "source": "고용노동부",
+    "title": "「산업안전보건법 시행규칙」 일부개정령안 입법예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201227",
+    "date": "2026-12-24",
+    "sec": "policy",
+    "found": "2026-12-24"
+  },
+  {
+    "key": "moel-law:/info/lawinfo/lawmaking/view.do?bbs_seq=20261201226",
+    "source": "고용노동부",
+    "title": "「산업안전보건법 시행령」 일부개정령안 입법예고",
+    "url": "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261201226",
+    "date": "2026-12-24",
+    "sec": "policy",
+    "found": "2026-12-24"
+  },
+  {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201160",
     "source": "고용노동부",
     "title": "2028년도 시행 과정평가형 국가기술자격 종목 선정 공고",
@@ -106,6 +160,15 @@
     "date": "2026-12-22",
     "sec": "policy",
     "found": "2026-12-22"
+  },
+  {
+    "key": "mods:/board.es?mid=a10301030500&act=view&bid=11113&list_no=448435",
+    "source": "국가데이터처",
+    "title": "2025년 일자리행정통계 개인사업자 부채(잠정)",
+    "url": "https://mods.go.kr/board.es?mid=a10301030500&act=view&bid=11113&list_no=448435",
+    "date": "2026-12-22",
+    "sec": "policy",
+    "found": "2026-12-24"
   },
   {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201045",
