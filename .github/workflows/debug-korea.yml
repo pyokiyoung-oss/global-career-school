@@ -1,0 +1,27 @@
+name: debug-korea (임시)
+on:
+  push:
+    branches: [debug/korea]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: 정책브리핑 API 응답 살피기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: |
+          node --input-type=module -e '
+          import { koreaApiUrl, parseKoreaApi } from "./scripts/lib/sources.mjs";
+          const base = "https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2";
+          for (const days of [1, 2, 3, 4]) {
+            const u = koreaApiUrl(base, process.env.DATA_GO_KR_KEY || "", new Date(), days);
+            const r = await fetch(u, { signal: AbortSignal.timeout(30000) });
+            const t = await r.text();
+            const items = (() => { try { return parseKoreaApi(t).length; } catch (e) { return "ERR " + e.message; } })();
+            const q = new URL(u).searchParams;
+            console.log(`days=${days} ${q.get("startDate")}~${q.get("endDate")} HTTP ${r.status} len=${t.length} items=${items}`);
+            console.log("  head:", t.slice(0, 400).replace(/\s+/g, " "));
+          }'
