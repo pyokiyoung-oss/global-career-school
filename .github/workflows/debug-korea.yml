@@ -16,12 +16,12 @@ jobs:
           node --input-type=module -e '
           import { koreaApiUrl, parseKoreaApi } from "./scripts/lib/sources.mjs";
           const base = "https://apis.data.go.kr/1371000/policyNewsService2/policyNewsList2";
-          for (const [end, days] of [["2026-12-24T12:00:00Z",1],["2026-12-26T12:00:00Z",1],["2026-12-26T12:00:00Z",3],["2026-12-28T00:00:00Z",7]]) {
+          for (const [end, days] of [["2026-12-23T12:00:00Z",1],["2026-12-24T12:00:00Z",1],["2026-12-24T12:00:00Z",3]]) {
             const u = koreaApiUrl(base, process.env.DATA_GO_KR_KEY || "", new Date(end), days);
             const r = await fetch(u, { signal: AbortSignal.timeout(30000) });
             const t = await r.text();
             const items = (() => { try { return parseKoreaApi(t).length; } catch (e) { return "ERR " + e.message; } })();
             const q = new URL(u).searchParams;
-            console.log(`days=${days} ${q.get("startDate")}~${q.get("endDate")} HTTP ${r.status} len=${t.length} items=${items}`);
+            console.log(`days=${days} ${q.get("startDate")}~${q.get("endDate")} HTTP ${r.status} len=${t.length} items=${items} total=${t.match(/<totalCount>(\d+)/)?.[1]}`);
             console.log("  head:", t.slice(0, 400).replace(/\s+/g, " "));
           }'
