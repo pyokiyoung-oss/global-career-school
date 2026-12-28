@@ -131,7 +131,8 @@ async function collectOthers() {
       const why = src.keyEnv ? e.message.replace(/https?:\/\/\S+/g, src.url) : e.message;
       report.sources.push({ name: src.name, n: 0, why }); continue;
     }
-    if (!items.length) { report.sources.push({ name: src.name, n: 0, why: '목록을 읽지 못함(누리집 구조가 바뀌었는지 확인 필요)' }); continue; }
+    // API는 정상 응답에 글이 0건일 수 있음(주말·연휴). 게시판·RSS의 0건은 구조 변경을 의심
+    if (!items.length) { report.sources.push({ name: src.name, n: 0, ...(src.type === 'api' ? { note: '최근 3일 새 글 없음' } : { why: '목록을 읽지 못함(누리집 구조가 바뀌었는지 확인 필요)' }) }); continue; }
     report.sources.push({ name: src.name, n: items.length });
     for (const it of items) {
       if (!it.date || it.date < cutoff) continue;
@@ -239,7 +240,7 @@ function summary() {
   }
   if (report.sources.length) {
     L.push('<details><summary>발굴처별 수집 현황</summary>', '');
-    report.sources.forEach(x => L.push(`- ${x.name}: ${x.why ? `실패 (${x.why})` : `목록 ${x.n}건 확인`}`));
+    report.sources.forEach(x => L.push(`- ${x.name}: ${x.why ? `실패 (${x.why})` : x.note || `목록 ${x.n}건 확인`}`));
     L.push('', '자동 수집하지 않는 1순위 발굴처:', '');
     MANUAL.forEach(([n, w]) => L.push(`- ${n}: ${w}`));
     L.push('', '</details>', '');
