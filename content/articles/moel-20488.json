@@ -31,5 +31,25 @@
     "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20488"
   ],
   "auto": true,
-  "collectedAt": "2026-12-29 18:31"
+  "collectedAt": "2026-12-29 18:31",
+  "charts": [
+    {
+      "title": "청년도전성장지원사업 규모",
+      "unit": "억원",
+      "source": "고용노동부 보도자료(2026.12.29)",
+      "items": [
+        {
+          "label": "2026년 (두 사업 합계)",
+          "value": 799,
+          "text": "799억원"
+        },
+        {
+          "label": "2027년 (통합)",
+          "value": 903,
+          "text": "903억원 · 청년 6.7만 명",
+          "hi": true
+        }
+      ]
+    }
+  ]
 }
