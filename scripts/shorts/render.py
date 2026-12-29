@@ -143,10 +143,12 @@ def r_big(d,p,sc):
     d.text((60,y-10),f"{v:.{sc.get('dec',1)}f}"+sc.get("suffix","%"),font=F(SER,180),fill=FL)
     d.text((60,y+220),sc["bigsub"],font=F(SAN,40),fill=INK)
     # bars
-    bars=sc.get("bars",[]); base=y+530; mx=50; bw=200; gap=(W-120-3*bw)//2
+    # bmin/bmax: 막대 높이 기준(기본 35~50, 청년 고용률용), bhi: 강조할 막대 순번(기본 마지막)
+    bars=sc.get("bars",[]); base=y+530; mn=sc.get("bmin",35); mx=sc.get("bmax",50); bw=200; gap=(W-120-3*bw)//2
+    hi=sc.get("bhi",len(bars)-1)
     for i,(lab,val) in enumerate(bars):
-        kk=ease((p-0.25-i*0.08)/0.3); hgt=(val-35)/(mx-35)*200*kk
-        x=60+i*(bw+gap); col=FL if i==len(bars)-1 else (180,172,160)
+        kk=ease((p-0.25-i*0.08)/0.3); hgt=max(0,(val-mn)/(mx-mn))*200*kk
+        x=60+i*(bw+gap); col=FL if i==hi else (180,172,160)
         d.rectangle([x,base-hgt,x+bw,base],fill=col)
         if kk>0.9: ctxt=f"{val}%"; d.text((x+(bw-tw(d,ctxt,F(SAN,40)))/2,base-hgt-58),ctxt,font=F(SAN,40),fill=INK)
         d.text((x+(bw-tw(d,lab,F(SANR,32)))/2,base+14),lab,font=F(SANR,32),fill=SUB)
