@@ -1,5 +1,77 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201828",
+    "source": "고용노동부",
+    "title": "2027년 장애인고용개선장려금 사업 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201828",
+    "date": "2026-12-30",
+    "sec": "support",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201826",
+    "source": "고용노동부",
+    "title": "2027년 사회적가치 청년일경험 지원사업 총괄지원기관 모집 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201826",
+    "date": "2026-12-30",
+    "sec": "youth",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201824",
+    "source": "고용노동부",
+    "title": "2027년도 고용창출장려금 및 고용안정장려금 사업 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201824",
+    "date": "2026-12-30",
+    "sec": "support",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201817",
+    "source": "고용노동부",
+    "title": "2026년도 직업능력개발훈련 심사평가 훈련과정 반납 결과 공고",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201817",
+    "date": "2026-12-30",
+    "sec": "training",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201797",
+    "source": "고용노동부",
+    "title": "2027년 지역상생형 격차완화 지원사업 공모",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201797",
+    "date": "2026-12-30",
+    "sec": "support",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261201808",
+    "source": "고용노동부",
+    "title": "국민일자리 프로젝트(3대 민생 프로젝트 일자리 분야) 안내",
+    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261201808",
+    "date": "2026-12-30",
+    "sec": "policy",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148979033&call_from=openData",
+    "source": "대한민국 정책브리핑·국토교통부",
+    "title": "시세 90%에 최대 8년 거주…'든든전세주택' 900가구 입주자 모집",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033&call_from=openData",
+    "date": "2026-12-30",
+    "sec": "support",
+    "found": "2026-12-30"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148978923&call_from=openData",
+    "source": "대한민국 정책브리핑",
+    "title": "경제성장 온기가 일자리와 소득으로…'국민일자리 프로젝트' 시동",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148978923&call_from=openData",
+    "date": "2026-12-30",
+    "sec": "policy",
+    "found": "2026-12-30"
+  },
+  {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201481",
     "source": "고용노동부",
     "title": "기업 맞춤형 국가기간산업직종 훈련과정 성과평가 결과 공고",
