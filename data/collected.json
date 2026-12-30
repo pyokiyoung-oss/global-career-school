@@ -649,6 +649,11 @@
       "date": "2026-12-30",
       "status": "skipped",
       "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
+    },
+    "20507": {
+      "date": "2026-12-30",
+      "status": "skipped",
+      "why": "분류 규칙에 맞지 않음(취업·고용 관련 적음)"
     }
   },
   "seen": {
@@ -2175,6 +2180,14 @@
     "korea:/news/policyNewsView.do?newsId=148979031&call_from=openData": {
       "date": "2026-12-30",
       "status": "skipped"
+    },
+    "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201835": {
+      "date": "2026-12-30",
+      "status": "skipped"
+    },
+    "moel-policy:/policy/policydata/view.do?bbs_seq=20261201834": {
+      "date": "2026-12-30",
+      "status": "lead"
     }
   }
 }

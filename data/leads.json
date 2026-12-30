@@ -916,5 +916,14 @@
     "date": "2026-12-03",
     "sec": "training",
     "found": "2026-12-08"
+  },
+  {
+    "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261201834",
+    "source": "고용노동부",
+    "title": "2027년 일손부족일자리 동행 인센티브 운영 메뉴얼 게시",
+    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261201834",
+    "date": "2026-12-30",
+    "sec": "policy",
+    "found": "2026-12-31"
   }
 ]
