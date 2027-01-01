@@ -1,5 +1,59 @@
 [
   {
+    "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201860",
+    "source": "고용노동부",
+    "title": "2027년도 첨단산업 디지털 핵심 실무인재 양성훈련(K-디지털 트레이닝)운영지원기관 공모",
+    "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20261201860",
+    "date": "2026-12-31",
+    "sec": "support",
+    "found": "2026-12-31"
+  },
+  {
+    "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261201923",
+    "source": "고용노동부",
+    "title": "2027년 일손부족일자리 동행 인센티브 운영 메뉴얼 게시",
+    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261201923",
+    "date": "2026-12-31",
+    "sec": "policy",
+    "found": "2026-12-31"
+  },
+  {
+    "key": "moel-policy:/policy/policydata/view.do?bbs_seq=20261201888",
+    "source": "고용노동부",
+    "title": "2026년 중장년 경력지원제 우수사례집",
+    "url": "https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261201888",
+    "date": "2026-12-31",
+    "sec": "midlife",
+    "found": "2026-12-31"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56415",
+    "source": "한국산업인력공단",
+    "title": "국가자격시험 스마트기기 전담 감독관 모집공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56415&pageNo=&searchType=&searchText=",
+    "date": "2026-12-31",
+    "sec": "support",
+    "found": "2026-12-31"
+  },
+  {
+    "key": "hrdk:/3/1/1?k=56413",
+    "source": "한국산업인력공단",
+    "title": "2027년 중소기업AI훈련확산센터 모집 공고",
+    "url": "https://www.hrdkorea.or.kr/3/1/1?k=56413&pageNo=&searchType=&searchText=",
+    "date": "2026-12-31",
+    "sec": "support",
+    "found": "2026-12-31"
+  },
+  {
+    "key": "korea:/news/policyNewsView.do?newsId=148979113&call_from=openData",
+    "source": "대한민국 정책브리핑·보건복지부",
+    "title": "새해 18세 청년 첫 국민연금 보험료 지원…군 복무기간 가입 인정",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979113&call_from=openData",
+    "date": "2026-12-31",
+    "sec": "youth",
+    "found": "2026-12-31"
+  },
+  {
     "key": "moel-notice:/news/notice/noticeView.do?bbs_seq=20261201828",
     "source": "고용노동부",
     "title": "2027년 장애인고용개선장려금 사업 공고",
